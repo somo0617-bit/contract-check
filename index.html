@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3줄판독 — 계약서·견적서 바가지·독소조항 10초 스캐너</title>
+<meta name="description" content="계약서·견적서를 사진 한 장으로 판독해 바가지·독소조항을 신호등 3줄로 알려주는 무료 웹앱. 전월세·단기임대 계약서와 인테리어·수리 견적서의 위험 문구, 복사용 방어 특약과 업체 확인 질문을 10초 만에 확인하세요.">
+<meta name="keywords" content="전세사기, 월세 계약서, 독소조항, 임대차 계약서 검토, 인테리어 견적서, 바가지, 견적서 검토, 계약서 판독, 3줄판독">
+<meta name="theme-color" content="#0B1220">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://somo0617-bit.github.io/contract-check/">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="3줄판독">
+<meta property="og:url" content="https://somo0617-bit.github.io/contract-check/">
+<meta property="og:title" content="3줄판독 — 계약서·견적서 바가지·독소조항 10초 스캐너">
+<meta property="og:description" content="서명 전에 3줄로 판독하세요. 사진 한 장으로 전월세 독소조항과 인테리어 견적서 바가지를 신호등으로 알려드려요.">
+<meta property="og:image" content="https://somo0617-bit.github.io/contract-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3줄판독 — 계약서·견적서 바가지·독소조항 10초 스캐너">
+<meta name="twitter:description" content="서명 전에 3줄로 판독하세요. 사진 한 장으로 독소조항과 바가지를 신호등으로 알려드려요.">
+<meta name="twitter:image" content="https://somo0617-bit.github.io/contract-check/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"3줄판독","url":"https://somo0617-bit.github.io/contract-check/","description":"계약서·견적서를 사진이나 텍스트로 판독해 바가지·독소조항을 신호등 3줄 요약으로 알려주는 무료 웹앱","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+:root{
+  --bg:#F1F4F8; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0;
+  --brand:#2563EB; --brand-dark:#1D4ED8; --navy:#0B1220;
+  --red:#E11D48; --red-bg:#FFF1F3; --red-line:#FECDD6;
+  --amber:#D97706; --amber-bg:#FFF8E6; --amber-line:#FDE1A3;
+  --green:#15803D; --green-bg:#EEFCF3; --green-line:#BBF7D0;
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font-family:inherit;cursor:pointer;border:0}
+h1,h2,h3,h4,p,ol,ul,blockquote{margin:0}
+.hero{background:radial-gradient(130% 110% at 88% -10%, #1E3A8A 0%, #0B1220 58%);color:#fff;padding:20px 20px 46px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.28),transparent 65%);pointer-events:none}
+.hero-inner{max-width:488px;margin:0 auto;position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo-light{display:inline-flex;flex-direction:column;gap:2.5px;background:#111C30;border:1px solid rgba(255,255,255,.14);padding:4px 5px;border-radius:999px}
+.logo-light i{display:block;width:9px;height:9px;border-radius:50%}
+.logo-light i:nth-child(1){background:#FF3B5C}
+.logo-light i:nth-child(2){background:#FFB020}
+.logo-light i:nth-child(3){background:#22C55E}
+.pill-free{font-size:12px;font-weight:700;color:#BFD3FF;background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.35);padding:5px 10px;border-radius:999px}
+.hero h1{font-size:29px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+.hero h1 em{font-style:normal;color:#7DD3FC;position:relative}
+.hero p{margin-top:10px;color:#B6C2D9;font-size:15px;line-height:1.55}
+.hero-stats{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hero-stats span{font-size:12.5px;font-weight:600;color:#DCE6FB;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}
+.wrap{max-width:520px;margin:-26px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(15,23,42,.06);margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EEF2F7;border-radius:14px;padding:5px}
+.seg-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:10px;background:transparent;font-size:14px;font-weight:700;color:var(--muted);transition:.18s;white-space:nowrap}
+.seg-btn.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+.mode-hint{font-size:13px;color:var(--muted);margin:10px 2px 14px;line-height:1.5}
+.upload{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;border:1.5px dashed #B9C5D8;border-radius:16px;padding:22px 14px;background:linear-gradient(180deg,#F8FAFF,#F3F6FB);cursor:pointer;transition:.18s}
+.upload:active{transform:scale(.99);background:#EDF2FF}
+.upload.busy{opacity:.55;pointer-events:none}
+.upload-icon{font-size:30px;line-height:1}
+.upload-title{font-weight:800;font-size:16px;letter-spacing:-.02em}
+.upload-sub{font-size:12.5px;color:var(--muted)}
+.ocr-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#FBFCFE}
+.ocr-head{display:flex;gap:10px;align-items:center}
+.ocr-head img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff;flex-shrink:0}
+.ocr-meta{flex:1;min-width:0}
+.ocr-meta b{display:block;font-size:13.5px}
+#ocrStatus{font-size:12.5px;color:var(--muted);line-height:1.45}
+.bar{height:7px;background:#E7ECF4;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#60A5FA,#2563EB);transition:width .25s}
+.bar.err i{background:#F43F5E}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:#94A3B8;font-size:12px;font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+textarea#docText{width:100%;min-height:132px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-family:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);background:#FBFCFE;resize:vertical;outline:none;transition:.15s}
+textarea#docText:focus{border-color:#93B4F8;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 18px;border-radius:14px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;transition:.16s;width:100%}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(180deg,#3B82F6,#1D4ED8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.28)}
+.btn.ghost{background:#F1F5F9;color:#475569;width:auto;min-width:78px;padding:0 14px;font-weight:700;font-size:14px}
+.btn.pay{background:linear-gradient(180deg,#F59E0B,#D97706);color:#fff;box-shadow:0 8px 20px rgba(217,119,6,.32);font-size:16px;min-height:54px}
+.btn.small{min-height:40px;font-size:13px;padding:0 12px;width:auto;border-radius:10px}
+.btn.outline{background:#fff;border:1.5px solid var(--line);color:#334155}
+.samples{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.samples-title{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;letter-spacing:-.01em}
+.sample-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin-top:8px;transition:.16s}
+.sample-btn:hover{border-color:#93B4F8;background:#F8FAFF}
+.sample-btn:active{transform:scale(.99)}
+.sample-btn .s-emoji{width:38px;height:38px;border-radius:11px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.sample-btn b{display:block;font-size:14px;letter-spacing:-.02em;line-height:1.35}
+.sample-btn small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+
+/* ===== 결과 ===== */
+#resultSection{scroll-margin-top:12px}
+.summary-card{position:relative;overflow:hidden;padding:18px}
+.summary-card[data-level="red"]{border-color:var(--red-line);background:linear-gradient(180deg,#FFF5F7 0%,#fff 62%)}
+.summary-card[data-level="yellow"]{border-color:var(--amber-line);background:linear-gradient(180deg,#FFFAF0 0%,#fff 62%)}
+.summary-card[data-level="green"]{border-color:var(--green-line);background:linear-gradient(180deg,#F2FDF6 0%,#fff 62%)}
+.summary-head{display:flex;align-items:center;gap:12px}
+.traffic{display:flex;flex-direction:column;gap:4px;background:#0B1220;padding:7px 8px;border-radius:999px;width:34px;flex-shrink:0}
+.traffic i{width:18px;height:18px;border-radius:50%;background:#2A3548;display:block}
+.traffic[data-on="red"] i:nth-child(1){background:#FF3B5C;box-shadow:0 0 12px rgba(255,59,92,.95)}
+.traffic[data-on="yellow"] i:nth-child(2){background:#FFB020;box-shadow:0 0 12px rgba(255,176,32,.95)}
+.traffic[data-on="green"] i:nth-child(3){background:#22C55E;box-shadow:0 0 12px rgba(34,197,94,.95)}
+.summary-label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.summary-head h2{font-size:20px;letter-spacing:-.03em;line-height:1.28;margin-top:1px}
+.summary-card[data-level="red"] h2{color:var(--red)}
+.summary-card[data-level="yellow"] h2{color:#B45309}
+.summary-card[data-level="green"] h2{color:var(--green)}
+.three-lines{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.three-lines li{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.82);border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.three-lines li .e{font-size:16px;line-height:1.35;flex-shrink:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.chip.red{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.chip.amber{background:var(--amber-bg);color:#B45309;border-color:var(--amber-line)}
+.chip.green{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.chip.gray{background:#F1F5F9;color:#475569;border-color:var(--line)}
+
+.detail-card{padding:18px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.detail-top h3{font-size:17px;letter-spacing:-.03em}
+.lock-badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:#F1F5F9;color:#475569;border:1px solid var(--line)}
+.lock-badge.open{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.detail-locked{position:relative}
+.detail-locked.locked .detail-inner{filter:blur(6px);pointer-events:none;user-select:none;max-height:480px;overflow:hidden}
+.detail-locked.locked::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 42%,rgba(255,255,255,.98) 66%);pointer-events:none;z-index:1}
+.lock-overlay{position:absolute;left:-6px;right:-6px;bottom:-6px;z-index:2;display:flex;justify-content:center;padding:14px 8px 4px}
+.detail-locked:not(.locked) .lock-overlay{display:none}
+.lock-box{width:100%;background:#fff;border:1.5px solid #E2E8F0;border-radius:18px;padding:18px 16px 14px;text-align:center;box-shadow:0 14px 34px rgba(15,23,42,.14)}
+.lock-ico{font-size:26px;line-height:1}
+.lock-box b{display:block;font-size:15.5px;letter-spacing:-.02em;margin-top:6px}
+.lock-box p{font-size:13px;color:var(--muted);line-height:1.55;margin:6px 0 12px}
+.lock-box small{display:block;font-size:11.5px;color:#94A3B8;margin-top:8px}
+
+.detail-inner{display:flex;flex-direction:column;gap:18px}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#334155;letter-spacing:-.01em;margin-bottom:8px}
+.finding{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:8px;background:#fff}
+.finding.sev-danger{border-color:var(--red-line);background:linear-gradient(180deg,#FFF7F8,#fff 50%)}
+.finding.sev-warn{border-color:var(--amber-line);background:linear-gradient(180deg,#FFFAF0,#fff 50%)}
+.finding-head{display:flex;align-items:flex-start;gap:8px}
+.sev-tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;flex-shrink:0;margin-top:2px;white-space:nowrap}
+.sev-tag.danger{background:var(--red);color:#fff}
+.sev-tag.warn{background:#F59E0B;color:#fff}
+.finding-head h4{font-size:15px;line-height:1.4;letter-spacing:-.02em}
+.quote{margin:9px 0 0;padding:9px 11px;background:#F8FAFC;border-left:3px solid #CBD5E1;border-radius:8px;font-size:13px;color:#475569;line-height:1.55}
+.missing{display:inline-block;margin-top:9px;font-size:12px;font-weight:700;color:#64748B;background:#F1F5F9;border-radius:8px;padding:4px 9px}
+.frow{margin-top:9px}
+.frow b{display:block;font-size:12px;font-weight:800;color:#64748B;margin-bottom:2px;letter-spacing:-.01em}
+.frow p{font-size:13.5px;line-height:1.6;color:#334155}
+.copy-card{border:1px solid #C7D7FE;background:#F5F8FF;border-radius:14px;padding:12px 13px;margin-top:8px}
+.copy-card p{font-size:13.5px;line-height:1.65;color:#1E293B}
+.copy-card .cc-foot{display:flex;justify-content:flex-end;margin-top:8px}
+.q-item{display:flex;gap:10px;align-items:flex-start;border:1px solid #C7D7FE;background:#F5F8FF;border-radius:14px;padding:12px 13px;margin-top:8px}
+.q-num{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.q-item p{flex:1;font-size:13.5px;line-height:1.6;color:#1E293B;font-weight:600}
+.pass-list{display:flex;flex-direction:column;gap:6px}
+.pass-item{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#334155;background:#F6FBF8;border:1px solid #D3F0DD;border-radius:10px;padding:8px 11px;line-height:1.5}
+.disclaimer{font-size:11.5px;color:#94A3B8;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+.result-foot{display:flex;justify-content:center;margin-top:4px}
+
+/* ===== 모달 ===== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,15,30,.55);backdrop-filter:blur(3px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:560px){.modal-backdrop{align-items:center}}
+.modal{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal .m-icon{width:48px;height:48px;border-radius:14px;background:#FFF4E0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.modal h3{font-size:19px;letter-spacing:-.03em;margin-top:12px}
+.modal .m-price{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.modal .m-price b{font-size:26px;letter-spacing:-.03em;color:var(--ink)}
+.modal .m-price span{font-size:13px;color:var(--muted)}
+.modal p{font-size:14px;color:#475569;line-height:1.6;margin-top:10px}
+.modal .m-note{font-size:12px;color:#94A3B8;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.55}
+.modal .m-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0F172A;color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer.page-foot{text-align:center;font-size:11.5px;color:#94A3B8;line-height:1.7;padding:6px 8px 20px}
+footer.page-foot b{color:#64748B}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="logo"><span class="logo-light"><i></i><i></i><i></i></span>3줄판독</div>
+      <span class="pill-free">핵심 요약 100% 무료</span>
+    </div>
+    <h1>계약서·견적서,<br>서명 전에 <em>3줄</em>로 판독</h1>
+    <p>바가지·독소조항을 신호등으로 알려드려요. 사진 한 장이면 10초.</p>
+    <div class="hero-stats">
+      <span>🔴 위험 · 🟡 주의 · 🟢 안전</span>
+      <span>독소 패턴 25개 · 견적 패턴 20개</span>
+      <span>사진·글 서버 전송 0건</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="inputCard" aria-label="문서 입력">
+    <div class="seg" role="tablist" aria-label="판독 모드">
+      <button class="seg-btn active" data-mode="lease" role="tab" aria-selected="true" type="button"><span>🏠</span> 전월세·단기임대</button>
+      <button class="seg-btn" data-mode="quote" role="tab" aria-selected="false" type="button"><span>🛠️</span> 인테리어·수리 견적</button>
+    </div>
+    <p class="mode-hint" id="modeHint">전월세·단기임대 계약서의 독소조항과 누락된 보호 특약을 찾아드려요.</p>
+
+    <label class="upload" id="uploadBox" for="fileInput">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div class="upload-icon">📷</div>
+      <div class="upload-title">사진 찍기 · 이미지 올리기</div>
+      <div class="upload-sub">계약서·견적서를 촬영하면 한국어 OCR이 글자를 읽어요</div>
+    </label>
+
+    <div class="ocr-box" id="ocrBox" hidden>
+      <div class="ocr-head">
+        <img id="ocrPreview" alt="불러온 문서 이미지">
+        <div class="ocr-meta">
+          <b id="ocrTitle">사진에서 글자를 읽고 있어요</b>
+          <span id="ocrStatus">잠시만 기다려 주세요…</span>
+        </div>
+      </div>
+      <div class="bar" id="ocrBarWrap"><i id="ocrBar"></i></div>
+    </div>
+
+    <div class="or"><span>또는 직접 붙여넣기</span></div>
+    <textarea id="docText" aria-label="계약서 또는 견적서 내용" placeholder="계약서·견적서 문장을 여기에 붙여넣으세요. 사진을 불러오면 인식된 글자가 이곳에 채워져요."></textarea>
+    <div class="btn-row">
+      <button class="btn ghost" id="clearBtn" type="button">지우기</button>
+      <button class="btn primary" id="scanBtn" type="button">이 내용으로 판독하기 <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="samples">
+      <div class="samples-title">사진 없이 1초 만에 체험해 보기</div>
+      <button class="sample-btn" data-sample="lease" type="button">
+        <span class="s-emoji">🏠</span>
+        <span><b>샘플 1: 위험한 전월세 계약서</b><small>독소조항이 숨어 있는 12개 조항</small></span>
+      </button>
+      <button class="sample-btn" data-sample="quote" type="button">
+        <span class="s-emoji">🛠️</span>
+        <span><b>샘플 2: 뭉뚱그린 인테리어 견적서</b><small>‘1식’·별도·선금 50% 견적서</small></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="resultSection" hidden aria-live="polite">
+    <div class="card summary-card" id="summaryCard" data-level="red">
+      <div class="summary-head">
+        <div class="traffic" id="traffic" data-on="red" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <div class="summary-label">무료 핵심 요약 · 신호등 3줄</div>
+          <h2 id="summaryTitle">위험 신호</h2>
+        </div>
+      </div>
+      <ol class="three-lines" id="threeLines"></ol>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card detail-card" id="detailCard">
+      <div class="detail-top">
+        <h3>상세 리포트</h3>
+        <span class="lock-badge" id="lockBadge">🔒 잠금</span>
+      </div>
+      <div class="detail-locked locked" id="detailLocked">
+        <div class="detail-inner" id="detailInner"></div>
+        <div class="lock-overlay" id="lockOverlay">
+          <div class="lock-box">
+            <div class="lock-ico">🔒</div>
+            <b>조항별 해설·복사용 방어 문구가 잠겨 있어요</b>
+            <p>정밀 리포트에서 <strong>위험 조항별 이유·법적 근거·대응법</strong>과 <strong>바로 쓰는 특약·업체 질문</strong>을 전부 확인하세요.</p>
+            <button class="btn pay" id="unlockBtn" type="button">3,900원 정밀 리포트 전체 보기</button>
+            <small>정식 결제 연동 준비 중 · 테스트 기간 무료 열람 가능</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-foot">
+      <button class="btn outline small" id="againBtn" type="button">↑ 다른 문서 판독하기</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <b>3줄판독</b>은 일반적인 계약·견적 패턴을 규칙으로 점검하는 참고용 도구이며 법률 자문이 아닙니다.<br>
+    서명·결제 전에는 반드시 전문가(변호사·공인중개사 등)의 확인을 권장합니다.<br>
+    모든 사진과 글은 내 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="payModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="m-icon">📄</div>
+    <h3 id="payTitle">정밀 리포트 전체 보기</h3>
+    <div class="m-price"><b>3,900원</b><span>1회 리포트</span></div>
+    <p>조항별 상세 해설, 법적 근거, 대응법과 복사용 방어 특약·업체 확인 질문을 모두 열어 드려요.</p>
+    <div class="m-note">지금은 정식 결제 연동을 준비 중이에요. <b>테스트 기간에는 무료 체험</b>으로 전체 리포트를 바로 열어 볼 수 있어요. 가짜 결제나 계좌 입금은 없습니다.</div>
+    <div class="m-btns">
+      <button class="btn primary" id="modalFreeBtn" type="button">테스트 기간 무료 체험 열기</button>
+      <button class="btn ghost" id="modalCloseBtn" type="button" style="width:100%">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   3줄판독 — 전부 브라우저 안에서 동작 (서버 없음)
+   ========================================================= */
+window.__appErrors = [];
+window.addEventListener('error', function(e){ window.__appErrors.push(String(e.message || e.error || 'error')); });
+window.addEventListener('unhandledrejection', function(e){ window.__appErrors.push('unhandledrejection: ' + String(e.reason && e.reason.message || e.reason)); });
+
+var PAY_URL = ''; // 결제 페이지가 생기면 이곳에 URL을 넣으면 됨 (빈 값이면 테스트 무료 체험 모달)
+
+var LEASE_SAMPLE = [
+'전월세 임대차 계약서 (단기임대)',
+'제1조 임대인은 위 부동산을 임차인에게 임대하고 임차인은 이를 임차한다.',
+'제2조 보증금 10,000,000원, 월세 550,000원, 관리비 별도(실비 정산)',
+'제3조 임대차 기간 12개월, 만료 시 자동 갱신하지 않는다.',
+'제4조 임차인은 임대인의 동의 없이 전입신고 및 확정일자를 신청할 수 없다.',
+'제5조 임차인은 계약 중도해지 시 보유한 보증금 전액을 위약금으로 지급하고 반환을 청구하지 않는다.',
+'제6조 퇴거 시 원상복구는 신규 도배 및 장판 교체로 하고 청소비 300,000원을 보증금에서 공제한다.',
+'제7조 보증금 반환은 다음 임차인이 입주할 때까지 지연될 수 있으며 임대인은 이의를 제기하지 않는다.',
+'제8조 시설물 고장 및 수선은 모두 임차인의 부담으로 한다.',
+'제9조 임대인은 본 계약과 관련하여 어떠한 책임도 지지 않으며 계약갱신요구권은 적용되지 않는다.',
+'제10조 연체 1일 경과 시 임대인은 즉시 계약을 해지하고 퇴거를 요구할 수 있다.',
+'제11조 파손 시 신품으로 교체 변상한다.',
+'제12조 사업자등록 및 전대 행위는 불가하다.'
+].join('\n');
+
+var QUOTE_SAMPLE = [
+'인테리어 견적서',
+'현장: 아파트 32평 전체 도배·장판·주방 교체',
+'1. 철거 및 폐기물 처리 1식 1,200,000원',
+'2. 양생 및 보양 1식 350,000원',
+'3. 도배(최고급 국산 자재) 1식 1,500,000원',
+'4. 장판(수입 프리미엄) 1식 1,800,000원',
+'5. 주방 싱크대 교체 1식 3,200,000원',
+'6. 도장 공사 1식 900,000원',
+'7. 추가공사 및 현장 변경분 별도',
+'8. 청소비 별도',
+'합계: 8,950,000원',
+'부가세 별도',
+'계약금 50% / 잔금 공사 완료 후'
+].join('\n');
+
+/* ---------- 도우미 ---------- */
+function quoteOf(raw, re){
+  if(!raw) return '';
+  var clean = String(raw).replace(/\r/g, '');
+  var segs = clean.split(/\n+|(?<=[.。다])\s+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  for(var i=0;i<segs.length;i++){
+    if(re.test(segs[i])) return segs[i].length > 96 ? segs[i].slice(0, 94) + '…' : segs[i];
+  }
+  var m = clean.match(re);
+  if(!m) return '';
+  var idx = m.index || 0;
+  var s = clean.slice(Math.max(0, idx - 24), idx + m[0].length + 24).replace(/\s+/g, ' ').trim();
+  return s.length > 96 ? s.slice(0, 94) + '…' : s;
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+
+/* =========================================================
+   전월세·단기임대 계약서 룰 25개
+   ========================================================= */
+var LEASE_RULES = [
+{ id:'L01', sev:'danger',
+  title:'원상복구를 전부·신규 교체로 요구',
+  why:'자연스러운 사용으로 생긴 마모·노후까지 임차인 부담으로 돌리면 퇴거 시 보증금에서 수십~수백만 원이 공제될 수 있어요. 판례상 통상의 사용에 따른 손모는 원상복구 대상이 아닙니다.',
+  basis:'민법 제615조·제623조, 대법원 판례(통상손모는 원상복구 대상 아님)',
+  action:'"자연 마모·노후화는 제외, 입주 당시 사진 기준"으로 범위를 못 박으세요.',
+  clause:'퇴거 시 원상복구는 입주 당시 상태로 반환하는 것을 원칙으로 하되, 통상적인 사용에 따른 자연 마모·노후화는 제외한다. 원상복구 범위와 비용은 입주 당시 촬영한 사진을 기준으로 임대인·임차인이 협의하여 정한다.',
+  test:function(n, raw){
+    return (/(원상\s?복구|원래\s?상태|원상\s?회복)/.test(n) && /(전부|일체|모두|새로|신규|재시공|교체|새\s?제품|입주\s?당시\s?상태로)/.test(n))
+      ? { quote: quoteOf(raw, /(원상\s?복구|원래\s?상태|원상\s?회복)[^.\n]*/) } : false;
+  } },
+{ id:'L02', sev:'warn',
+  title:'청소비·복구비를 보증금에서 일괄 공제',
+  why:'실제 발생한 비용을 확인하지 않고 정액으로 공제하면 실제보다 과다 청구돼도 다툴 근거가 약해져요.',
+  basis:'민법 제618조·제623조, 소비자분쟁해결기준 참고',
+  action:'"실제 발생 비용을 영수증으로 확인 후 정산"으로 바꾸고 정액 공제는 삭제하세요.',
+  clause:'퇴거 시 청소·원상복구 비용은 실제 발생한 비용에 한하여 영수증 등 증빙을 첨부한 경우에만 보증금에서 공제한다. 임대인은 정액으로 공제하지 않는다.',
+  test:function(n, raw){
+    return (/(청소비|원상\s?복구\s?비|복구\s?비용|수리비)/.test(n) && /(일괄|정액|선\s?공제|공제|예치|선불)/.test(n))
+      ? { quote: quoteOf(raw, /(청소비|원상\s?복구\s?비|복구\s?비용|수리비)[^.\n]*/) } : false;
+  } },
+{ id:'L03', sev:'danger',
+  title:'중도해지 시 보증금 전액·과도한 위약금 요구',
+  why:'중도에 나가야 할 일이 생겼을 때 보증금 전액을 잃거나 남은 기간 월세를 한꺼번에 물게 되면 사실상 발이 묶여요. 위약금은 실제 손해 범위를 넘지 않아야 합니다.',
+  basis:'민법 제398조(손해배상액의 예정), 주택임대차보호법 제6조의3 참고',
+  action:'위약금을 "남은 기간 월세 O개월분 이내"로 제한하고, 새 임차인 입주 시 즉시 종료·보증금 반환을 명시하세요.',
+  clause:'임차인이 중도 해지할 경우 위약금은 남은 기간의 월세 O개월분(또는 보증금의 O%)을 초과하지 않으며, 새 임차인이 입주하는 즉시 계약은 종료되고 보증금 전액을 반환한다.',
+  test:function(n, raw){
+    return (/(중도\s?(해지|해약|퇴거|계약\s?해제))/.test(n) && /(위약금|손해배상|잔여|전액|몰수|반환하지\s?않|돌려주지\s?않|청구하지\s?않|포기)/.test(n))
+      ? { quote: quoteOf(raw, /(중도\s?(해지|해약|퇴거|계약\s?해제))[^.\n]*/) } : false;
+  } },
+{ id:'L04', sev:'danger',
+  title:'보증금 반환을 "다음 임차인 입주 시" 등으로 미룸',
+  why:'보증금 반환 시점이 정해져 있지 않으면 이사가 끝난 뒤에도 돈을 돌려받지 못하고 무기한 기다리게 돼요.',
+  basis:'민법 제618조, 주택임대차보호법 제3조의2(우선변제권)',
+  action:'"명도일로부터 3영업일 이내 반환, 지연 시 연 12% 가산"으로 기간을 못 박으세요.',
+  clause:'임대차 계약이 종료되고 임차인이 목적물을 명도한 날부터 3영업일 이내에 보증금 전액을 반환한다. 연체 시 지연 손해금을 연 12%로 가산한다.',
+  test:function(n, raw){
+    return (/(보증금[^.\n]{0,20}반환|반환[^.\n]{0,15}보증금)/.test(n) && /(다음\s?임차인|새\s?임차인|신규\s?임차인|입주\s?시|입주할\s?때|분양|최대\s?\d+\s?(개월|달)|지연|미정|추후|협의\s?후)/.test(n))
+      ? { quote: quoteOf(raw, /(보증금[^.\n]{0,20}반환|반환[^.\n]{0,15}보증금)[^.\n]*/) } : false;
+  } },
+{ id:'L05', sev:'danger',
+  title:'전입신고를 금지·제한',
+  why:'전입신고를 해야 임차인에게 대항력이 생겨요. 전입신고와 확정일자를 막으면 집주인이 바뀌거나 경매가 열릴 때 보증금을 지키기 어려워집니다.',
+  basis:'주택임대차보호법 제3조(대항력), 제3조의2(보증금 우선변제)',
+  action:'"임차인은 입주 즉시 전입신고와 확정일자를 자유롭게 할 수 있다"로 바꾸세요.',
+  clause:'임대인은 임차인의 전입신고 및 확정일자 신청을 어떠한 이유로도 제한하거나 방해하지 않는다.',
+  test:function(n, raw){
+    return (/전입\s?신고/.test(n) && /(금지|하지\s?않|할\s?수\s?없|불가|제한|유예|사전\s?(승낙|동의|허락)|늦게|동의\s?(없이|없이는|없는)|입주\s?후\s?\d+\s?(일|개월)|\d+\s?(일|개월)\s?(후|이후))/.test(n))
+      ? { quote: quoteOf(raw, /전입\s?신고[^.\n]*/) } : false;
+  } },
+{ id:'L06', sev:'danger',
+  title:'확정일자·임차권등기 등 권리 행사 제한',
+  why:'확정일자는 보증금을 먼저 돌려받을 순위를 정하고, 임차권등기는 이사한 뒤에도 보증금을 지킬 수 있게 해줘요. 이를 막는 특약은 임차인을 무방비로 만듭니다.',
+  basis:'주택임대차보호법 제3조의2, 제3조의3(임차권등기명령)',
+  action:'이 조항은 삭제하세요. 확정일자·임차권등기 신청을 막는 특약은 효력이 없어요.',
+  clause:'임차인은 확정일자 부여 및 임차권등기명령 신청 등 법령상 권리를 자유롭게 행사할 수 있으며, 임대인은 이에 동의하고 협조한다.',
+  test:function(n, raw){
+    return (/(확정\s?일자|임차권\s?등기)/.test(n) && /(금지|하지\s?않|할\s?수\s?없|신청할\s?수\s?없|불가|제한|포기|거부|방해|필요\s?없|미신청)/.test(n))
+      ? { quote: quoteOf(raw, /(확정\s?일자|임차권\s?등기)[^.\n]*/) } : false;
+  } },
+{ id:'L07', sev:'warn',
+  title:'관리비 항목·내역 없는 "별도·실비" 부담',
+  why:'관리비에 무엇이 얼마나 들어가는지 없으면 나중에 임의로 청구돼도 확인할 근거가 없어요.',
+  basis:'민법 제618조, 공인중개사법상 중개대상물 확인·설명 의무',
+  action:'관리비 월 금액과 항목별 내역 고지 의무를 적고, "내역 없는 비용은 청구 불가"를 넣으세요.',
+  clause:'관리비는 월 OOO,OOO원으로 하며, 세부 내역(일반관리비·청소비·수선충당금·공과금 등)을 매월 서면 또는 문자로 임차인에게 고지한다. 내역에 없는 비용은 청구할 수 없다.',
+  test:function(n, raw){
+    return (/관리비/.test(n) && /(별도|실비|일괄|정액|추후|협의|임대인[^.\n]{0,10}(정한|지정)|내역[^.\n]{0,8}(없|미제공|비공개|제공하지|생략)|고지[^.\n]{0,8}없)/.test(n))
+      ? { quote: quoteOf(raw, /관리비[^.\n]*/) } : false;
+  } },
+{ id:'L08', sev:'danger',
+  title:'노후 설비·수선 의무를 임차인에게 전가',
+  why:'보일러·배관·방수 같은 구조적 노후는 원래 임대인이 고쳐 주는 범위예요. 이를 임차인에게 넘기면 고장 한 번에 큰 비용을 떠안게 됩니다.',
+  basis:'민법 제623조(임대인의 수선의무), 주택임대차보호법 제7조',
+  action:'"임차인의 고의·과실 파손만 임차인 부담, 노후·자연 고장은 임대인 부담"으로 나누세요.',
+  clause:'주요 설비(보일러·배관·누수·전기·방수 등)의 노후·하자로 인한 수선은 임대인의 비용과 책임으로 한다. 임차인은 임대인에게 서면·문자로 수선을 요청할 수 있고, 임대인이 방치할 경우 임차인이 직접 수선한 뒤 비용을 청구할 수 있다.',
+  test:function(n, raw){
+    return (/(수선|보수|수리|고장)/.test(n) && (/(임차인|세입자|입주자)[^.\n]{0,18}(부담|책임|의무|비용)/.test(n) || /(모두|전부|일체)[^.\n]{0,12}(임차인|세입자)[^.\n]{0,12}(부담|책임)/.test(n)))
+      ? { quote: quoteOf(raw, /(수선|보수|수리|고장)[^.\n]*/) } : false;
+  } },
+{ id:'L09', sev:'warn',
+  title:'선순위 근저당·세금 체납 확인 특약 없음',
+  why:'집이 경매로 넘어가면 후순위 임차인은 보증금을 다 돌려받지 못할 수 있어요. 잔금 전에 등기부등본과 세금 완납 여부를 확인하지 않으면 위험해요.',
+  basis:'주택임대차보호법 제3조의2(우선변제권), 민법 제618조',
+  action:'"잔금일 현재 선순위 근저당·세금 체납 없음" 특약을 넣고, 잔금 전 등기부등본을 꼭 떼어 보세요.',
+  clause:'임대인은 잔금 지급일 현재 본 목적물에 선순위 근저당권·가압류·신탁 등기 및 국세·지방세 체납이 없음을 확인하고 보증한다. 잔금일에 등기부등본 및 세금 완납증명서를 임차인에게 제시한다.',
+  test:function(n){
+    if(!/(근저당|가압류|압류|신탁|대출|국세|지방세|체납|등기부|말소)/.test(n)) return { quote:'' };
+    return false;
+  } },
+{ id:'L10', sev:'danger',
+  title:'임대인의 일체 책임 면제',
+  why:'임대인이 자기 잘못(하자·권리 분쟁·수선 방치)에 대해 책임을 지지 않는다고 하면, 문제가 생겨도 손해를 배상받기 어려워져요.',
+  basis:'민법 제390조·제623조, 약관의 규제에 관한 법률 제7조 참고',
+  action:'"임대인의 고의·중과실 책임을 면제하지 않는다"로 수정하고, 이 조항은 삭제를 요청하세요.',
+  clause:'임대인은 계약 기간 중 목적물의 하자, 소유권·근저당 관련 분쟁, 수선 의무 위반으로 임차인에게 발생한 손해를 배상한다. 본 계약의 어떤 조항도 임대인의 고의·중과실 책임을 면제하지 않는다.',
+  test:function(n, raw){
+    return (/(임대인|임대자)[^.\n]{0,25}(어떠한\s?)?(책임[^.\n]{0,8}(없|지지\s?않|부담하지\s?않|면제)|보상하지\s?않|일체[^.\n]{0,5}책임)/.test(n))
+      ? { quote: quoteOf(raw, /(임대인|임대자)[^.\n]*(책임|보상)[^.\n]*/) } : false;
+  } },
+{ id:'L11', sev:'danger',
+  title:'계약금·가계약금 몰수·환불 불가',
+  why:'집주인 쪽 문제(근저당 미말소, 권리 이전 불가, 큰 하자)로 계약이 깨져도 계약금을 못 돌려받게 되면 피해가 고스란히 임차인 몫이 돼요.',
+  basis:'민법 제565조(해약금), 제538조(채무불이행과 해제)',
+  action:'"임대인 귀책으로 계약이 깨지면 계약금 즉시 반환" 문구를 넣으세요.',
+  clause:'임대인의 귀책사유(권리 이전 불가, 근저당 미말소, 시설 하자 등)로 계약이 해제될 경우 계약금을 포함한 모든 금액을 즉시 반환한다.',
+  test:function(n, raw){
+    return (/(계약금|가계약금|예약금)/.test(n) && /(몰수|반환하지\s?않|돌려주지\s?않|환불\s?불가|반환\s?불가|포기|취소\s?불가)/.test(n))
+      ? { quote: quoteOf(raw, /(계약금|가계약금|예약금)[^.\n]*/) } : false;
+  } },
+{ id:'L12', sev:'danger',
+  title:'임대인의 일방적·즉시 해지 명도 조항',
+  why:'임대인이 언제든지 통보 한 번으로 계약을 끝내고 나가라고 할 수 있게 되면, 살던 집에서 갑자기 밀려날 수 있어요.',
+  basis:'주택임대차보호법 제10조의8(임대인의 계약 해지 요건), 민법 제635조',
+  action:'"정당한 사유와 서면 최고 없이 해지·명도 불가"로 수정하세요.',
+  clause:'임대인은 임차인이 차임 연체 등 계약 위반을 한 경우 14일 이상의 기간을 정해 서면으로 최고한 뒤에만 계약을 해지할 수 있으며, 그 외에는 임의로 해지하거나 명도를 요구하지 못한다.',
+  test:function(n, raw){
+    return (/(언제든지|일방적으로|일방의?\s?(통보|의사)|사전\s?통보\s?없이|아무런\s?통보\s?없이)[^.\n]{0,20}(해지|명도|퇴거|계약\s?종료)/.test(n) || /(임대인|임대자)[^.\n]{0,20}(언제든지|일방)[^.\n]{0,15}(해지|계약\s?종료|명도|퇴거)/.test(n))
+      ? { quote: quoteOf(raw, /(언제든지|일방|해지|명도)[^.\n]*/) } : false;
+  } },
+{ id:'L13', sev:'danger',
+  title:'하루·1회 연체만으로 즉시 해지·퇴거',
+  why:'2회 이상 연체(또는 2개월분 상당)는 해지 사유이지만, 하루 늦었다고 예고 없이 계약을 해지하고 퇴거를 요구하면 지나치게 가혹해요.',
+  basis:'주택임대차보호법 제10조의8, 민법 제640조(차임연체와 해지)',
+  action:'"2회 이상 연체 시 14일 서면 최고 후 해지"로 바꾸세요.',
+  clause:'임차인이 월세를 2개월분 이상(또는 2회 이상) 연체한 경우 임대인은 14일 이상의 기간을 정하여 서면으로 최고한 뒤에만 계약을 해지할 수 있다. 1회의 단기 연체만으로는 계약을 해지하거나 퇴거를 요구할 수 없다.',
+  test:function(n, raw){
+    return (/(연체|미납)/.test(n) && /(즉시|바로|1\s?회|한\s?번|1\s?일|하루|3\s?일|당일)/.test(n) && /(해지|명도|퇴거|계약\s?종료|몰수)/.test(n))
+      ? { quote: quoteOf(raw, /(연체|미납)[^.\n]*/) } : false;
+  } },
+{ id:'L14', sev:'warn',
+  title:'연체이자·지연손해금 과다',
+  why:'법정 기준을 크게 웃도는 벌칙성 이자는 작은 연체에도 순식간에 월세를 불려요.',
+  basis:'민법 제398조, 이자제한법',
+  action:'연 12% 이하로 낮추거나 삭제하세요.',
+  clause:'연체료는 연체된 월세에 대하여 연 12% 이내에서 실제 연체일수로 계산한다.',
+  test:function(n, raw){
+    var m = n.match(/(?:연체|지연)[^.\n]{0,25}?(?:연\s?)?(\d+(?:\.\d+)?)\s?%/);
+    if(!m) return false;
+    var rate = parseFloat(m[1]);
+    if(rate > 15) return { quote: quoteOf(raw, /(연체|지연)[^.\n]*/), title:'연체이자 과다 (연 ' + rate + '%)', sevOverride:'danger' };
+    if(rate > 12) return { quote: quoteOf(raw, /(연체|지연)[^.\n]*/), title:'연체이자 다소 높음 (연 ' + rate + '%)', sevOverride:'warn' };
+    return false;
+  } },
+{ id:'L15', sev:'warn',
+  title:'파손 시 감가상각 없는 신품 변상',
+  why:'이미 수년 쓴 설비까지 새 제품 가격으로 물어내면 실제 손해보다 훨씬 큰 금액을 내게 돼요.',
+  basis:'민법 제393조(손해배상의 범위), 제750조, 판례(감가상각 반영)',
+  action:'"감가상각 후 잔존가액 기준 변상"으로 수정하세요.',
+  clause:'임차인의 고의·과실로 시설이 파손된 경우 임차인은 감가상각 후 잔존 가액에 한하여 변상한다. 통상적인 사용에 따른 마모·노후화는 제외한다.',
+  test:function(n, raw){
+    return (/(파손|망실|훼손|고장)[^.\n]{0,20}(신품|신제품|새\s?제품|새\s?것|정가|전액\s?변상|감가상각[^.\n]{0,5}없|시가)/.test(n))
+      ? { quote: quoteOf(raw, /(파손|망실|훼손|고장)[^.\n]*/) } : false;
+  } },
+{ id:'L16', sev:'danger',
+  title:'계약갱신요구권·묵시적 갱신 배제',
+  why:'주거용 월세·전세는 법으로 최대 4년(2+2년) 거주를 보장받아요. 이를 포기시키는 문구가 들어가면 재계약을 거절당하거나 보증금을 올려 달라는 압박을 받기 쉬워요.',
+  basis:'주택임대차보호법 제6조·제6조의2·제6조의3',
+  action:'계약갱신요구권 포기 문구를 삭제하고, "관계 법령에 반하는 특약은 무효"를 추가하세요.',
+  clause:'임차인은 주택임대차보호법상 계약갱신요구권 및 묵시적 갱신 권리를 포기하지 않는다.',
+  test:function(n, raw){
+    return (/(계약\s?갱신\s?(요구권|청구권)|갱신\s?(요구권|청구권)|자동\s?갱신|묵시적\s?갱신)/.test(n) && /(포기|배제|적용되지\s?않|할\s?수\s?없|없는\s?것으로|미행사|하지\s?않|거절)/.test(n))
+      ? { quote: quoteOf(raw, /(계약\s?갱신|자동\s?갱신|묵시적\s?갱신)[^.\n]*/) } : false;
+  } },
+{ id:'L17', sev:'danger',
+  title:'도배·장판 등 노후 시설 교체를 임차인 부담으로',
+  why:'벽지·장판·싱크대처럼 집에 기본으로 갖춰진 시설의 노후 교체는 임대인 몫이에요. 이를 임차인에게 넘기면 입주·퇴거 때마다 수백만 원이 들 수 있어요.',
+  basis:'민법 제623조, 주택임대차보호법 제7조',
+  action:'노후 시설 교체비는 임대인 부담으로 바꾸고, 임차인 부담은 고의·과실 파손으로 한정하세요.',
+  clause:'도배·장판·보일러 등 노후 시설의 교체·보수는 임대인의 비용으로 하며, 임차인의 고의·과실에 의한 훼손에 한하여 임차인이 부담한다.',
+  test:function(n, raw){
+    return (/(도배|벽지|장판|싱크대|보일러|현관문|중문)/.test(n) && /(임차인|세입자|입주자)[^.\n]{0,12}(부담|책임|교체|비용)/.test(n))
+      ? { quote: quoteOf(raw, /(도배|벽지|장판|싱크대|보일러)[^.\n]*/) } : false;
+  } },
+{ id:'L18', sev:'warn',
+  title:'재계약 시 월세 인상 한도 없음',
+  why:'증액 기준이 없으면 재계약 때 일방적으로 월세를 올려도 대응하기 어려워요.',
+  basis:'주택임대차보호법 제7조(차임 증감청구권), 제6조의3',
+  action:'"재계약 증액은 법정 한도(연 5%) 이내, 2개월 전 서면 협의"를 넣으세요.',
+  clause:'재계약 시 차임 증액은 주택임대차보호법의 증액 한도(연 5% 이내)를 따르며, 조정이 필요할 때는 2개월 전에 서면으로 협의한다.',
+  test:function(n, raw){
+    return (/(재계약|갱신|계약\s?연장)[^.\n]{0,20}(월세|임대료|차임|보증금)[^.\n]{0,20}(인상|증액)[^.\n]{0,20}(자유|임대인|제한\s?없|결정)/.test(n) || /(월세|임대료|차임)[^.\n]{0,15}(인상|증액)[^.\n]{0,15}(제한\s?없|자유|일방|임대인\s?결정)/.test(n))
+      ? { quote: quoteOf(raw, /(재계약|갱신|월세|차임)[^.\n]*/) } : false;
+  } },
+{ id:'L19', sev:'warn',
+  title:'구두 약속·구두 특약 효력 부인',
+  why:'중개사나 임대인이 말로 약속한 내용이 무효가 되면 나중에 다툴 근거가 없어요. 그 약속을 계약서에 적었는지가 더 중요해요.',
+  basis:'민법 제105조(임의대리), 제106조(대리권의 범위)',
+  action:'임대인이 말로 약속한 내용을 모두 특약란에 적어 서명·날인받으세요.',
+  clause:'본 계약에 기재되지 않은 구두 약속도 임대인·중개업자가 서면(문자 포함)으로 확인한 경우 효력을 가진다.',
+  test:function(n, raw){
+    return (/(구두|말로\s?한|말로만|구두\s?약속|구두\s?합의)[^.\n]{0,20}(효력[^.\n]{0,5}없|인정하지\s?않|무효|부인)/.test(n))
+      ? { quote: quoteOf(raw, /(구두|말로)[^.\n]*/) } : false;
+  } },
+{ id:'L20', sev:'warn',
+  title:'전대·사업자등록 금지 — 필요 시 확인',
+  why:'필요 없는 조항일 수도 있지만, 사업자등록·공과금 분리·함께 사는 사람과의 재임대 등을 막혀 불편을 겪을 수 있어요.',
+  basis:'민법 제632조, 상가건물임대차보호법 참고',
+  action:'필요한 용도가 있으면 "임대인 서면 동의 하에 가능"으로 바꾸세요.',
+  clause:'임차인은 임대인의 서면 동의를 받아 전대 또는 사업자등록을 할 수 있으며, 임대인은 정당한 사유 없이 동의를 거절하지 않는다.',
+  test:function(n, raw){
+    return (/(전대|재임대|사업자\s?등록|영업)/.test(n) && /(금지|불가|할\s?수\s?없|동의\s?없|허락\s?없|하지\s?못)/.test(n))
+      ? { quote: quoteOf(raw, /(전대|재임대|사업자\s?등록|영업)[^.\n]*/) } : false;
+  } },
+{ id:'L21', sev:'warn',
+  title:'반려동물·흡연 적발 시 위약금·해지',
+  why:'흔한 금지 조항이지만, 적발 한 번으로 보증금을 몰수하거나 즉시 해지할 수 있다면 처벌이 지나쳐요.',
+  basis:'민법 제398조, 주택임대차보호법 제10조의8',
+  action:'"적발 시 즉시 해지·보증금 몰수" 같은 과한 위약금은 "시정 요구 후 협의" 수준으로 낮추세요.',
+  clause:'반려동물 사육·흡연 여부는 임대인과 사전에 협의하며, 합의한 경우 적발만으로 보증금을 몰수하거나 계약을 해지하지 않는다.',
+  test:function(n, raw){
+    return (/(반려동물|애완동물|흡연|담배)/.test(n) && /(금지|불가|위약금|몰수|해지|퇴거)/.test(n))
+      ? { quote: quoteOf(raw, /(반려동물|애완동물|흡연|담배)[^.\n]*/) } : false;
+  } },
+{ id:'L22', sev:'warn',
+  title:'영수증·세금계산서 발급 거부',
+  why:'현금영수증·세금계산서가 없으면 낸 돈을 증명하기 어렵고, 나중에 분쟁이 생겼을 때 불리해져요.',
+  basis:'부가가치세법, 소득세법(현금영수증 의무발행)',
+  action:'"월세·관리비 전액 현금영수증(또는 세금계산서) 발급"을 명시하세요.',
+  clause:'임대인은 월세 및 관리비에 대해 임차인이 요청하면 현금영수증 또는 세금계산서를 발급한다.',
+  test:function(n, raw){
+    return (/(현금영수증|세금계산서|영수증)[^.\n]{0,15}(발급하지\s?않|발급\s?불가|불가|거부|없|안\s?됨|생략)/.test(n) || /(현금|계좌\s?이체)[^.\n]{0,12}(영수증\s?없|무자료|세금\s?없)/.test(n))
+      ? { quote: quoteOf(raw, /(현금영수증|세금계산서|영수증|무자료)[^.\n]*/) } : false;
+  } },
+{ id:'L23', sev:'danger',
+  title:'고액 위약금·손해배상 예정',
+  why:'실제 손해와 관계없이 큰 금액을 위약금으로 정해 두면, 사소한 문제에도 보증금에서 그만큼 떼이기 쉬워요.',
+  basis:'민법 제398조(손해배상액의 예정), 제103조(반사회적 법률행위)',
+  action:'위약금 총액이 월세 몇 개월분인지 따져 보고, 과도하면 절반 이하로 협의하세요.',
+  clause:'위약금은 보증금의 O% 이내로 제한하며, 실제 손해를 초과하는 부분은 청구하지 않는다.',
+  test:function(n, raw){
+    var m = n.match(/(위약금|벌금|손해배상금|배상금)[^.\n]{0,15}?(\d[\d,]{2,})\s?(만\s?원|원)/);
+    if(!m) return false;
+    var amt = parseInt(m[2].replace(/,/g, ''), 10);
+    var isMan = m[3].indexOf('만') === 0;
+    if(isMan) amt = amt * 10000;
+    if(amt < 1000000) return false;
+    var label = isMan ? (m[2] + '만 원') : (amt.toLocaleString('ko-KR') + '원');
+    return { quote: quoteOf(raw, /(위약금|벌금|손해배상금|배상금)[^.\n]*/), title:'고액 위약금·손해배상 예정 (' + label + ')' };
+  } },
+{ id:'L24', sev:'warn',
+  title:'권리금 회수 방해·포기',
+  why:'상가·단기임대에서 장사가 잘돼 다음 사람에게 권리금을 받기로 했어도, 집주인이 방해하면 한 푼도 못 받을 수 있어요.',
+  basis:'상가건물임대차보호법 제10조의4(권리금 회수기회 보호)',
+  action:'"권리금 회수 기회를 방해하지 않는다" 특약을 넣으세요.',
+  clause:'임대인은 임차인의 권리금 회수 기회를 방해하지 않으며, 신규 임차인이 되려는 자와의 계약을 정당한 사유 없이 거절하지 않는다.',
+  test:function(n, raw){
+    return (/권리금/.test(n) && /(포기|회수하지\s?못|방해|대항|거부|직접\s?임대|신규\s?임차인[^.\n]{0,10}(거절|거부))/.test(n))
+      ? { quote: quoteOf(raw, /권리금[^.\n]*/) } : false;
+  } },
+{ id:'L25', sev:'warn',
+  title:'임대차 기간이 2년 미만',
+  why:'주거용 주택은 기간을 2년 미만으로 정해도 2년으로 보는 규정이 있지만, 단기임대 등 예외가 있어 계약서에 적힌 기간이 그대로 적용될 수 있어요.',
+  basis:'주택임대차보호법 제4조(임대차기간 등)',
+  action:'주거용이면 기간을 2년으로 바꾸고, 기간 만료 전 갱신 협의 조항을 넣으세요.',
+  clause:'임대차 기간은 2년으로 하며, 양 당사자 합의 시 연장한다.',
+  test:function(n, raw){
+    var m = n.match(/(?:임대\s?기간|계약\s?기간|임대차\s?기간)[^.\n]{0,10}?(\d+)\s?(개월|달|년)/);
+    if(!m) return false;
+    var months = m[2] === '년' ? parseInt(m[1], 10) * 12 : parseInt(m[1], 10);
+    if(months >= 24 || months <= 0) return false;
+    return { quote: quoteOf(raw, /(임대\s?기간|계약\s?기간|임대차\s?기간)[^.\n]*/), title:'임대차 기간 ' + m[1] + m[2] + ' — 2년 미만' };
+  } }
+];
+
+var LEASE_GOODS = [
+{ id:'G01', title:'확정일자 언급', test:function(n){ return /확정\s?일자/.test(n) && !/(확정\s?일자[^.\n]{0,20}(금지|불가|제한|할\s?수\s?없|신청할\s?수\s?없|하지\s?않|못))/.test(n) && !/(동의\s?없이[^.\n]{0,15}확정\s?일자|확정\s?일자[^.\n]{0,15}신청할\s?수\s?없)/.test(n); } },
+{ id:'G02', title:'전입신고 허용', test:function(n){ return /전입\s?신고/.test(n) && !/(전입\s?신고[^.\n]{0,20}(금지|불가|제한|할\s?수\s?없|신청할\s?수\s?없|하지\s?않|못))/.test(n); } },
+{ id:'G03', title:'보증금 반환 시점 명시', test:function(n){ return /보증금[^.\n]{0,25}반환[^.\n]{0,25}(\d+\s?(일|개월)\s?(이내|내)|즉시|동시|명도\s?일|퇴거\s?일)/.test(n); } },
+{ id:'G04', title:'관리비 금액·내역 명시', test:function(n){ return /관리비[^.\n]{0,25}(\d[\d,]*\s?원|내역|항목|고지)/.test(n); } },
+{ id:'G05', title:'수선 임대인 부담 명시', test:function(n){ return /(수선|보수|교체)[^.\n]{0,25}임대인[^.\n]{0,10}(부담|책임|비용)/.test(n) || /임대인[^.\n]{0,15}(비용|책임)으로\s?(수선|보수|교체)/.test(n); } },
+{ id:'G06', title:'근저당·체납 확인 특약', test:function(n){ return /(근저당|가압류|담보|체납)[^.\n]{0,25}(말소|없음|확인|해지|보증)/.test(n); } },
+{ id:'G07', title:'원상복구 자연마모 제외', test:function(n){ return /(자연\s?마모|통상의?\s?사용|노후)[^.\n]{0,18}(제외|아니|미포함)/.test(n); } },
+{ id:'G08', title:'중도해지 위약금 한도 명시', test:function(n){ return /중도\s?(해지|해약)[^.\n]{0,25}(위약금|손해배상)[^.\n]{0,15}(\d|개월|%|이내|한도)/.test(n); } },
+{ id:'G09', title:'법령 위반 특약 무효', test:function(n){ return /(법령|법률|관계\s?법령)[^.\n]{0,15}(위반|저촉)[^.\n]{0,10}무효/.test(n); } },
+{ id:'G10', title:'임대차 기간 2년 이상', test:function(n){ var m = n.match(/임대\s?기간[^.\n]{0,10}?(\d+)\s?(년|개월)/); if(!m) return false; var mo = m[2] === '년' ? parseInt(m[1], 10) * 12 : parseInt(m[1], 10); return mo >= 24; } }
+];
+
+/* =========================================================
+   인테리어·수리·정비 견적서 룰 20개
+   ========================================================= */
+var QUOTE_RULES = [
+{ id:'Q01', sev:'warn',
+  title:'‘1식’ 뭉뚱그린 항목',
+  why:'‘1식’은 수량·단가·면적이 보이지 않아서, 나중에 빠진 항목을 ‘추가’로 청구하거나 실제보다 큰 금액을 받아도 대조할 방법이 없어요.',
+  basis:'공정거래위원회 실내건축공사 표준약관, 민법 제664조 참고',
+  action:'항목별 수량(평·m²·개)·단가·자재명을 적은 세부 내역서를 요구하세요.',
+  question:'‘1식’으로 표기된 항목을 수량·단가·자재 모델명으로 나눈 세부 견적서로 다시 보내주세요.',
+  test:function(n, raw){
+    var cnt = (n.match(/1\s?식|일\s?식|한\s?식/gi) || []).length;
+    if(!cnt) return false;
+    return { quote: quoteOf(raw, /1\s?식|일\s?식/), title:'‘1식’ 뭉뚱그린 항목 ' + cnt + '개', sevOverride: cnt >= 2 ? 'danger' : 'warn' };
+  } },
+{ id:'Q02', sev:'warn',
+  title:'철거·폐기물·양생비 중복 또는 별도 청구',
+  why:'철거에 폐기물 처리가 포함되어 있는데도 따로 청구하거나, 양생·보양을 ‘1식’으로 얹으면 실제 비용보다 부풀려지기 쉬워요.',
+  basis:'소비자분쟁해결기준, 실내건축공사 표준약관',
+  action:'철거·폐기물·운반·양생을 항목별 물량·금액으로 분리하고, 다른 공정과 중복인지 하나씩 대조하세요.',
+  question:'철거·폐기물 운반·양생 비용의 물량과 금액, 다른 공정과 중복 포함되지 않았음을 내역으로 확인해 주세요.',
+  test:function(n, raw){
+    var mix = /철거/.test(n) && /(폐기물|운반|반출|처리비)/.test(n);
+    var separate = /(폐기물|운반|반출|양생|보양)[^.\n]{0,15}(별도|1\s?식|제외|불포함)/.test(n);
+    if(mix || separate) return { quote: quoteOf(raw, /(철거|폐기물|운반|반출|양생|보양)[^.\n]*/) };
+    return false;
+  } },
+{ id:'Q03', sev:'warn',
+  title:'양생·보양·이윤 등 실체 불명확한 별도 항목',
+  why:'양생·보양·이윤·잡비 같은 항목은 실제로 얼마가 드는지 보이지 않아, 견적을 부풀리는 통로로 쓰이기 쉬워요.',
+  basis:'공정거래위원회 실내건축공사 표준약관',
+  action:'양생·보양·이윤이 실제 드는 비용인지 근거를 요구하고, "이윤·경비 ○% 포함"처럼 비율로 고정하세요.',
+  question:'양생·보양·이윤·경비 항목이 각각 무엇에 얼마나 드는지 근거를 알려주세요.',
+  test:function(n, raw){
+    return /(양생|보양|공과\s?잡비|잡비|이윤|일반\s?관리비|기술료|리베이트)/.test(n)
+      ? { quote: quoteOf(raw, /(양생|보양|공과\s?잡비|잡비|이윤|일반\s?관리비|기술료|리베이트)[^.\n]*/) } : false;
+  } },
+{ id:'Q04', sev:'warn',
+  title:'부가세 별도 — 합계액의 10% 추가 부담',
+  why:'견적서의 합계가 부가세 별도라면 실제로 내는 돈은 10% 더 많아요. 예산을 잡을 때 이 차이를 모르면 계약 뒤에 금액이 튀어요.',
+  basis:'부가가치세법 제48조·제32조',
+  action:'"부가세 포함 총액 ○○원"으로 최종 금액을 확정하세요. 별도면 합계의 10%를 더해 비교해야 해요.',
+  question:'부가세가 포함된 최종 총액이 얼마인지, 포함·별도 여부를 표시해 다시 보내주세요.',
+  test:function(n, raw){
+    if(/(부가\s?세|VAT)[^.\n]{0,10}(별도|미포함|불포함|제외|없음)/.test(n))
+      return { quote: quoteOf(raw, /(부가\s?세|VAT)[^.\n]*/) , title:'부가세 별도 — 합계액의 10% 추가 부담' };
+    if(!/(부가\s?세|VAT|면세|세금)/i.test(n))
+      return { quote:'', title:'부가세 포함 여부 미표기' };
+    return false;
+  } },
+{ id:'Q05', sev:'warn',
+  title:'‘최고급·국산·수입’ 같은 모호한 자재 표현',
+  why:'같은 ‘국산 최고급’이라도 브랜드·등급에 따라 가격이 몇 배 차이 나요. 모델명이 없으면 시공 뒤에 저렴한 자재를 써도 다툴 근거가 약해요.',
+  basis:'민법 제664조·제667조, 실내건축공사 표준약관',
+  action:'"최고급·국산" 대신 브랜드·모델명·등급을 적으세요.',
+  question:'‘최고급·국산·수입’ 자재의 브랜드와 모델명, 등급을 구체적으로 적어주세요.',
+  test:function(n, raw){
+    return /(최고급|프리미엄|국산|수입|명품|특급|A급|고급\s?자재)/.test(n)
+      ? { quote: quoteOf(raw, /(최고급|프리미엄|국산|수입|명품|특급|A급|고급\s?자재)[^.\n]*/) } : false;
+  } },
+{ id:'Q06', sev:'warn',
+  title:'자재 모델·규격·수량 미표기',
+  why:'어떤 자재를 몇 개·몇 롤·몇 mm로 쓰는지 견적서에 없으면, 시공 중 다른 자재로 바뀌어도 확인하기 어려워요.',
+  basis:'민법 제664조, 소비자분쟁해결기준',
+  action:'자재·제품마다 브랜드, 모델명, 규격(mm·평당 수량)을 표에 적어 받으세요.',
+  question:'자재·제품별 브랜드, 모델명, 규격(mm·수량)을 표에 적어 보내주세요.',
+  test:function(n, raw){
+    var hasItem = /(도배|벽지|장판|타일|페인트|도장|싱크대|도어|조명|수전|목공|전기|배관|필름|몰딩|자재)/.test(n);
+    var hasSpec = /(모델|브랜드|규격|mm|㎜|m2|㎡|수량|두께|롤|EA|[A-Z]{2,}[-\s]?\d{2,}|한샘|LX|KCC|현대|삼성|LG)/i.test(n);
+    if(hasItem && !hasSpec) return { quote:'', title:'자재 모델·규격·수량 미표기' };
+    return false;
+  } },
+{ id:'Q07', sev:'danger',
+  title:'선금(계약금) 과다 요구',
+  why:'공사를 시작하기도 전에 절반 가까이 보내면, 업체가 중단하거나 연락이 끊겼을 때 돈을 돌려받기 어려워요. 계약금이 클수록 위험도 커져요.',
+  basis:'공정거래위원회 실내건축공사 표준약관(공정별 지급), 소비자분쟁해결기준',
+  action:'"계약금 10~20%, 공정별 중도금, 검수 후 잔금"으로 낮추고 사업자 명의 계좌로만 입금하세요.',
+  question:'계약금 비율을 10~20%로 낮추고 공정별 단계 지급으로 바꿀 수 있나요? 입금 계좌가 사업자 명의인지도 확인해 주세요.',
+  test:function(n, raw){
+    var m = n.match(/(선금|계약금|착수금|예약금|선\s?지급)[^.\n]{0,12}?(\d{1,3})\s?%/);
+    if(m){
+      var rate = parseInt(m[2], 10);
+      if(rate >= 40) return { quote: quoteOf(raw, /(선금|계약금|착수금|예약금|선\s?지급)[^.\n]*/), title:'선금(계약금) ' + rate + '% 과다 요구', sevOverride:'danger' };
+      if(rate >= 30) return { quote: quoteOf(raw, /(선금|계약금|착수금|예약금|선\s?지급)[^.\n]*/), title:'선금(계약금) ' + rate + '% 다소 높음', sevOverride:'warn' };
+      return false;
+    }
+    if(/(선금|계약금|착수금)[^.\n]{0,10}(전액|100\s?%|대부분)/.test(n))
+      return { quote: quoteOf(raw, /(선금|계약금|착수금)[^.\n]*/), title:'선금(계약금) 전액·대부분 선지급 요구', sevOverride:'danger' };
+    return false;
+  } },
+{ id:'Q08', sev:'warn',
+  title:'잔금 지급 전 검수·확인 절차 없음',
+  why:'검수 절차 없이 "공사 완료 후 잔금"이라고만 하면, 하자가 남아 있어도 잔금을 먼저 주게 돼요. 돈을 쥐고 있을 때 하자를 고치게 할 수 있어요.',
+  basis:'민법 제664조, 실내건축공사 표준약관',
+  action:'"각 공정 완료 후 고객 검수 확인서에 서명한 뒤 잔금 20~30% 지급"을 넣으세요.',
+  question:'공정마다 검수 확인 후 잔금을 지급하는 절차를 계약서에 넣어주세요.',
+  test:function(n, raw){
+    if(!/(검수|점검|확인\s?후|시공\s?확인)/.test(n)) return { quote:'', title:'잔금 지급 전 검수·확인 절차 없음' };
+    return false;
+  } },
+{ id:'Q09', sev:'warn',
+  title:'하자보수(AS) 기간 미명시',
+  why:'인테리어 하자는 시공 후 몇 달이 지나서야 드러나는 경우가 많아요. AS 기간과 범위가 없으면 무료 보수를 요구하기 어려워요.',
+  basis:'민법 제667조(하자담보책임)·제668조, 실내건축공사 표준약관',
+  action:'"준공 후 1년 이상 무상 하자보수, 3일 내 방문" 문구를 계약서에 넣으세요.',
+  question:'하자보수(AS) 보증 기간·범위와 출동 기한을 계약서에 어떻게 적어주시나요?',
+  test:function(n, raw){
+    var m = n.match(/(A\/?S|에이에스|하자\s?보수|하자\s?보증|무상\s?보수)[^.\n]{0,15}?(\d+)\s?(개월|년)/i);
+    if(m){
+      var mo = m[3] === '년' ? parseInt(m[2], 10) * 12 : parseInt(m[2], 10);
+      if(mo < 12) return { quote: quoteOf(raw, /(A\/?S|하자\s?보수|하자\s?보증|무상\s?보수)[^.\n]*/i), title:'하자보수(AS) 기간 ' + m[2] + m[3] + '로 짧음', sevOverride:'warn' };
+      return false;
+    }
+    if(!/(A\/?S|에이에스|하자\s?보수|하자\s?보증|무상\s?보수|보증\s?기간)/i.test(n))
+      return { quote:'', title:'하자보수(AS) 기간 미명시' };
+    return false;
+  } },
+{ id:'Q10', sev:'warn',
+  title:'공사 기간·일정표 없음',
+  why:'기간이 정해져 있지 않으면 공사가 무기한 늦어져도 지체상금을 물리기 어려워요. 이사 날짜가 있는 경우 특히 치명적이에요.',
+  basis:'민법 제664조, 실내건축공사 표준약관',
+  action:'"착공일·준공일을 날짜로 명시, 지연 시 일 0.1% 지체상금"을 넣으세요.',
+  question:'착공일과 준공일을 날짜로 적어주시고, 지연 시 지체상금 기준도 넣어주세요.',
+  test:function(n, raw){
+    if(!/(공사\s?기간|착공|준공|완료\s?예정|일정표?|\d+\s?일\s?(소요|간)|\d+\s?월\s?\d+\s?일)/.test(n))
+      return { quote:'', title:'공사 기간·일정표 없음' };
+    return false;
+  } },
+{ id:'Q11', sev:'warn',
+  title:'취소·해제·환불 규정 없음',
+  why:'공사 전에 취소해도 계약금을 전액 못 돌려받거나, 업체가 중간에 그만둬도 대응 기준이 없으면 돈을 지키기 어려워요.',
+  basis:'민법 제565조, 소비자분쟁해결기준',
+  action:'"착수 전 취소 시 계약금 10% 이내 위약금, 착수 후 실제 공정만 정산" 규정을 넣으세요.',
+  question:'공사 착수 전 취소할 때의 위약금과 환불 기준을 알려주세요.',
+  test:function(n, raw){
+    if(!/(취소|해제|환불|반환|위약)/.test(n)) return { quote:'', title:'취소·해제·환불 규정 없음' };
+    return false;
+  } },
+{ id:'Q12', sev:'warn',
+  title:'추가공사·현장 변경 비용 ‘별도’',
+  why:'견적 밖 추가 청구의 기준과 상한이 없으면 공사 중 "이건 빠졌다"며 금액이 불어나요.',
+  basis:'민법 제664조, 실내건축공사 표준약관',
+  action:'"추가공사는 서면 견적·동의 후에만, 총액 몇 % 이상 불가" 문구를 넣으세요.',
+  question:'추가공사는 서면 견적과 동의 없이 진행하지 않는다는 조항, 추가 비용 상한(총액 대비 %)을 넣을 수 있나요?',
+  test:function(n, raw){
+    if(/(추가\s?(공사|비용|금액|청구)|변경\s?(공사|비용)|현장\s?(변경|상황))[^.\n]{0,20}(별도|추후|협의|현장\s?상황|추가\s?청구|신청)/.test(n) || /(추가\s?공사|추가\s?비용)[^.\n]{0,10}(별도|협의|추후)/.test(n))
+      return { quote: quoteOf(raw, /(추가\s?공사|추가\s?비용|현장\s?변경)[^.\n]*/) };
+    return false;
+  } },
+{ id:'Q13', sev:'warn',
+  title:'‘별도’ 비용 다수 — 총액 불명확',
+  why:'견적서에 ‘별도’가 반복되면 지금 보이는 합계가 최종 금액이 아니에요. 계약 후에 얼마가 더 나올지 알 수 없어요.',
+  basis:'소비자분쟁해결기준, 공정거래위원회 표시·광고 심사지침 참고',
+  action:'"별도" 항목을 모두 금액으로 확정한 "확정 총액 견적서"를 다시 받으세요.',
+  question:'‘별도’로 적힌 항목을 모두 금액으로 확정해 포함한 최종 총액을 알려주세요.',
+  test:function(n, raw){
+    var cnt = (n.match(/별도/g) || []).length;
+    if(cnt >= 3) return { quote:'', title:'‘별도’ 비용 ' + cnt + '건 — 총액 불명확' };
+    return false;
+  } },
+{ id:'Q14', sev:'warn',
+  title:'단가·수량 없는 총액 견적',
+  why:'단가와 수량이 없으면 어느 항목이 비싼지, 빠진 항목이 있는지 확인할 수 없어요.',
+  basis:'민법 제664조, 실내건축공사 표준약관',
+  action:'항목별 수량(평·m²·개)과 단가가 보이는 세부 내역서를 요구하세요.',
+  question:'항목별 수량(평·m²·개)과 단가가 적힌 세부 내역서를 보내주세요.',
+  test:function(n, raw){
+    if(!/(단가|수량|\d+\s*(개|m²|m2|㎡|롤|장|EA|매|박스))/i.test(n)) return { quote:'', title:'단가·수량 없는 총액 견적' };
+    return false;
+  } },
+{ id:'Q15', sev:'danger',
+  title:'세금계산서·현금영수증 없는 현금 결제 유도',
+  why:'영수증 없는 거래는 돈을 냈다는 증빙이 남지 않아, 분쟁이나 하자 보상 때 불리해져요. 나중에 연락이 끊겨도 추적이 어려워요.',
+  basis:'부가가치세법, 소득세법(현금영수증 의무발행)',
+  action:'사업자등록증·대표 명의 계좌 확인 후 세금계산서(현금영수증) 발급을 조건으로 계약하세요.',
+  question:'사업자등록증과 세금계산서(또는 현금영수증) 발급 가능 여부, 입금 계좌가 사업자 명의인지 확인해 주세요.',
+  test:function(n, raw){
+    if(/(현금|계좌\s?이체)[^.\n]{0,20}(세금\s?계산서[^.\n]{0,5}(없|불가|안|생략)|현금\s?영수증[^.\n]{0,5}(없|불가|안)|무자료|부가세\s?없)/.test(n) || /(세금\s?계산서|현금\s?영수증)[^.\n]{0,10}(발급\s?불가|발급하지\s?않|없음|거부)/.test(n))
+      return { quote: quoteOf(raw, /(현금|세금\s?계산서|현금\s?영수증|무자료)[^.\n]*/) };
+    return false;
+  } },
+{ id:'Q16', sev:'danger',
+  title:'시공사 하자·책임 면제',
+  why:'하자가 생겨도 시공사가 책임지지 않는다고 하면, 다시 공사해 달라고 하거나 보상받을 길이 사라져요.',
+  basis:'민법 제667조(하자담보책임), 제103조',
+  action:'"시공 하자에 대한 시공사 책임" 조항을 넣고 면책 문구는 삭제하세요.',
+  question:'하자 발생 시 시공사 책임 범위와 면책 조항을 알려주세요.',
+  test:function(n, raw){
+    if(/(하자|책임|보상)[^.\n]{0,12}(면제|없음|없다|지지\s?않|하지\s?않)|책임을\s?지지\s?않|시공\s?후[^.\n]{0,12}책임\s?없/.test(n))
+      return { quote: quoteOf(raw, /(하자|책임|보상)[^.\n]*/) };
+    return false;
+  } },
+{ id:'Q17', sev:'danger',
+  title:'계약금 환불 불가·몰수',
+  why:'업체 사정으로 공사가 중단돼도 계약금을 돌려받지 못하게 되면 피해를 고스란히 떠안게 돼요.',
+  basis:'민법 제538조, 제565조',
+  action:'"업체 귀책으로 중단 시 지급액 전액 반환" 문구를 넣으세요.',
+  question:'업체 사정으로 공사가 중단될 경우 지급한 금액을 어떻게 반환받을 수 있나요?',
+  test:function(n, raw){
+    if(/(계약금|선금|착수금)[^.\n]{0,20}(환불\s?불가|반환\s?불가|돌려줄\s?수\s?없|몰수|반환하지\s?않|환불되지\s?않)/.test(n))
+      return { quote: quoteOf(raw, /(계약금|선금|착수금)[^.\n]*/) };
+    return false;
+  } },
+{ id:'Q18', sev:'warn',
+  title:'제외·불포함 항목 있음 — 추가 청구 위험',
+  why:'“제외”라고 적힌 항목은 나중에 추가 비용으로 붙을 수 있어요. 제외 항목의 금액을 모르면 최종 견적을 가늠할 수 없어요.',
+  basis:'소비자분쟁해결기준',
+  action:'제외·불포함 항목마다 추가 금액을 미리 확정해 총액에 넣으세요.',
+  question:'제외·불포함 항목의 추가 금액이 각각 얼마인지 알려주세요.',
+  test:function(n, raw){
+    var cnt = (n.match(/불포함|미포함|제외/g) || []).length;
+    if(cnt >= 1) return { quote: quoteOf(raw, /(불포함|미포함|제외)[^.\n]*/), title:'제외·불포함 항목 ' + cnt + '건 — 추가 청구 위험' };
+    return false;
+  } },
+{ id:'Q19', sev:'danger',
+  title:'최종 총액이 견적서에 없음',
+  why:'항목만 있고 합계가 없으면 나중에 어떤 금액을 기준으로 계약했는지 다툼이 생겨요.',
+  basis:'민법 제664조, 전자상거래법 등 표시 의무 참고',
+  action:'항목별 금액과 "최종 합계·부가세 포함 여부"를 적은 견적서를 요구하세요.',
+  question:'항목별 금액과 최종 합계, 부가세 포함 여부가 보이는 견적서로 다시 보내주세요.',
+  test:function(n, raw){
+    if(!/(합계|총액|총\s?금액|총\s?공사비|￦|원)/.test(n)) return { quote:'', title:'최종 총액이 견적서에 없음' };
+    return false;
+  } },
+{ id:'Q20', sev:'warn',
+  title:'소모품·운반비 등 ‘별도’ 항목',
+  why:'몰딩·실리콘·필름·운반비 같은 자잘한 항목이 별도로 붙으면 체감 금액이 생각보다 크게 올라요.',
+  basis:'소비자분쟁해결기준',
+  action:'소모품·운반비가 본 공정에 포함인지 별도인지 확인해 금액으로 확정하세요.',
+  question:'소모품·운반비가 공사비에 포함인지 별도인지 금액과 함께 알려주세요.',
+  test:function(n, raw){
+    if(/(몰딩|실리콘|본드|필름|자재비|소모품|운반비|사다리차|장비비)[^.\n]{0,12}(별도|제외|불포함)/.test(n))
+      return { quote: quoteOf(raw, /(몰딩|실리콘|본드|필름|자재비|소모품|운반비|사다리차|장비비)[^.\n]*/) };
+    return false;
+  } }
+];
+
+var QUOTE_GOODS = [
+{ id:'GQ1', title:'부가세 포함 명시', test:function(n){ var s = (n.match(/부가\s?세[^.\n]{0,10}/) || [''])[0]; return /포함/.test(s) && !/(별도|미포함|불포함|제외)/.test(s); } },
+{ id:'GQ2', title:'하자보수(AS) 12개월 이상', test:function(n){ var m = n.match(/(?:A\/?S|하자\s?보수|하자\s?보증|무상\s?보수)[^.\n]{0,15}?(\d+)\s?(개월|년)/i); if(!m) return false; var mo = m[2] === '년' ? parseInt(m[1], 10) * 12 : parseInt(m[1], 10); return mo >= 12; } },
+{ id:'GQ3', title:'자재 모델·브랜드 명시', test:function(n){ return /(모델|브랜드|[A-Z]{2,}[-\s]?\d{2,}|한샘|LX|KCC|현대|삼성|LG)/i.test(n); } },
+{ id:'GQ4', title:'공사 기간·일정 명시', test:function(n){ return /(공사\s?기간|착공|준공|일정표?)/.test(n); } },
+{ id:'GQ5', title:'검수 절차 명시', test:function(n){ return /(검수|점검)/.test(n); } },
+{ id:'GQ6', title:'단가·수량 명시', test:function(n){ return /(단가|수량)/.test(n); } },
+{ id:'GQ7', title:'검수 후 잔금 지급', test:function(n){ return /검수[^.\n]{0,10}후[^.\n]{0,10}(잔금|지급)|잔금[^.\n]{0,10}검수/.test(n); } },
+{ id:'GQ8', title:'취소·환불 규정 명시', test:function(n){ return /(취소|해제|환불|위약)/.test(n) && !/(환불\s?불가|몰수)/.test(n); } }
+];
+
+var LEASE_DEFAULT_CLAUSES = [
+'임대인은 잔금 지급일 현재 본 목적물에 선순위 근저당권·가압류·신탁 등기 및 국세·지방세 체납이 없음을 확인하고 보증한다. 잔금일에 등기부등본 및 세금 완납증명서를 임차인에게 제시한다.',
+'임대인은 임차인의 전입신고 및 확정일자 신청을 어떠한 이유로도 제한하거나 방해하지 않는다.',
+'퇴거 시 원상복구는 입주 당시 상태로 반환하는 것을 원칙으로 하되, 통상적인 사용에 따른 자연 마모·노후화는 제외한다.',
+'본 계약의 어떤 특약도 주택임대차보호법 등 관계 법령에 반하는 경우 효력이 없으며, 임차인은 법령상 권리를 포기하지 않는다.'
+];
+
+var QUOTE_DEFAULT_QUESTIONS = [
+'항목별 수량·단가·자재 모델명이 적힌 세부 견적서를 다시 보내주세요.',
+'하자보수(AS) 보증 기간·범위와 출동 기한을 계약서에 적어주세요.',
+'추가공사는 서면 동의 없이 진행하지 않는다는 조항과 총액 상한을 넣어주세요.',
+'계약금·잔금 지급 비율과 검수 절차를 계약서에 명시해 주세요.'
+];
+
+/* =========================================================
+   분석 엔진
+   ========================================================= */
+function analyze(mode, raw){
+  var n = String(raw || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  var list = mode === 'lease' ? LEASE_RULES : QUOTE_RULES;
+  var goods = mode === 'lease' ? LEASE_GOODS : QUOTE_GOODS;
+  var findings = [];
+  list.forEach(function(r){
+    var out = false;
+    try { out = r.test(n, String(raw || '')); } catch(e){ out = false; }
+    if(out){
+      findings.push({
+        id: r.id, sev: out.sevOverride || r.sev, title: out.title || r.title,
+        quote: (typeof out.quote === 'string') ? out.quote : '',
+        why: r.why, basis: r.basis || '', action: r.action || '', clause: r.clause || '', question: r.question || ''
+      });
+    }
+  });
+  findings.sort(function(a, b){
+    if(a.sev === b.sev) return 0;
+    return a.sev === 'danger' ? -1 : 1;
+  });
+  var goodsFound = [];
+  goods.forEach(function(g){
+    var ok = false;
+    try { ok = g.test(n, raw); } catch(e){ ok = false; }
+    if(ok) goodsFound.push({ id: g.id, title: g.title });
+  });
+
+  var danger = findings.filter(function(f){ return f.sev === 'danger'; });
+  var warn = findings.filter(function(f){ return f.sev === 'warn'; });
+  var level = danger.length ? 'red' : (warn.length ? 'yellow' : 'green');
+  var title = level === 'red' ? '위험 신호 — 이 상태로 서명·결제하면 안 돼요'
+            : level === 'yellow' ? '주의 신호 — 서명 전 꼭 확인하세요'
+            : '안전 신호 — 주요 독소 패턴이 없어요';
+  var lines = [];
+  var top = danger[0] || warn[0];
+  if(level === 'red'){
+    lines.push({ e:'🔴', text:'위험 ' + danger.length + '건 · 주의 ' + warn.length + '건 — 그대로 서명하면 손해 위험이 커요' });
+    lines.push({ e:'🔴', text:'가장 큰 위험: ' + danger[0].title + (danger.length > 1 ? ' 외 위험 ' + (danger.length - 1) + '건' : '') });
+    lines.push({ e:'🛡️', text: danger[0].action || '아래 상세 리포트에서 대응법을 확인하세요.' });
+  } else if(level === 'yellow'){
+    lines.push({ e:'🟡', text:'주의 ' + warn.length + '건 — 치명적인 독소조항은 없지만 확인이 필요해요' });
+    lines.push({ e:'🟡', text:'대표 항목: ' + warn[0].title + (warn.length > 1 ? ' 외 ' + (warn.length - 1) + '건' : '') });
+    lines.push({ e:'🛡️', text: warn[0].action || '아래 상세 리포트에서 대응법을 확인하세요.' });
+  } else {
+    lines.push({ e:'🟢', text:'발견된 위험·주의 조항 0건 — 독소 패턴 ' + list.length + '개를 모두 통과했어요' });
+    lines.push({ e:'🟢', text: goodsFound.length ? ('확인 통과 ' + goodsFound.length + '건: ' + goodsFound.slice(0, 3).map(function(g){ return g.title; }).join(', ')) : '뚜렷하게 확인된 보호 조항은 없어요' });
+    lines.push({ e:'🛡️', text: mode === 'lease' ? '그래도 서명 전, 아래 방어 특약 문구를 계약서에 넣고 등기부등본을 확인하세요' : '그래도 계약 전, 아래 확인 질문 3개로 범위·총액·AS를 못 박으세요' });
+  }
+
+  // 복사용 방어 특약 / 확인 질문
+  var clauses = [], questions = [];
+  if(mode === 'lease'){
+    findings.forEach(function(f){ if(f.clause && clauses.indexOf(f.clause) === -1) clauses.push(f.clause); });
+    LEASE_DEFAULT_CLAUSES.forEach(function(c){ if(clauses.indexOf(c) === -1) clauses.push(c); });
+    clauses = clauses.slice(0, 8);
+  } else {
+    findings.forEach(function(f){ if(f.question && questions.indexOf(f.question) === -1) questions.push(f.question); });
+    QUOTE_DEFAULT_QUESTIONS.forEach(function(q){ if(questions.indexOf(q) === -1) questions.push(q); });
+    questions = questions.slice(0, 3);
+  }
+
+  return {
+    mode: mode, level: level, title: title, lines: lines,
+    dangerCount: danger.length, warnCount: warn.length, passCount: goodsFound.length,
+    findings: findings, goodsFound: goodsFound,
+    clauses: clauses, questions: questions
+  };
+}
+
+/* =========================================================
+   상태 & 렌더링
+   ========================================================= */
+var state = { mode:'lease', result:null, unlocked:false, analyzing:false, ocrActive:false, previewUrl:null, copyItems:[] };
+
+var $ = function(id){ return document.getElementById(id); };
+var elModeBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+var elModeHint = $('modeHint');
+var elText = $('docText');
+var elResult = $('resultSection');
+var elSummaryCard = $('summaryCard');
+var elTraffic = $('traffic');
+var elSummaryTitle = $('summaryTitle');
+var elThreeLines = $('threeLines');
+var elChips = $('chips');
+var elDetailLocked = $('detailLocked');
+var elDetailInner = $('detailInner');
+var elLockBadge = $('lockBadge');
+var elFileInput = $('fileInput');
+var elUploadBox = $('uploadBox');
+var elOcrBox = $('ocrBox');
+var elOcrPreview = $('ocrPreview');
+var elOcrTitle = $('ocrTitle');
+var elOcrStatus = $('ocrStatus');
+var elOcrBarWrap = $('ocrBarWrap');
+var elOcrBar = $('ocrBar');
+var elPayModal = $('payModal');
+var elToast = $('toast');
+var toastTimer = null;
+
+function toast(msg){
+  elToast.textContent = msg;
+  elToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ elToast.classList.remove('show'); }, 2000);
+}
+
+var MODE_COPY = {
+  lease: {
+    hint: '전월세·단기임대 계약서의 독소조항과 누락된 보호 특약을 찾아드려요.',
+    placeholder: '계약서 문장을 여기에 붙여넣으세요. 예) 제4조 임차인은 전입신고를 할 수 없다…'
+  },
+  quote: {
+    hint: '인테리어·수리·정비 견적서의 바가지·분쟁 패턴을 찾아드려요.',
+    placeholder: '견적서 내용을 여기에 붙여넣으세요. 예) 도배 1식 150만원, 부가세 별도, 계약금 50%…'
+  }
+};
+
+function setMode(mode){
+  state.mode = mode;
+  elModeBtns.forEach(function(b){
+    var on = b.getAttribute('data-mode') === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  elModeHint.textContent = MODE_COPY[mode].hint;
+  elText.placeholder = MODE_COPY[mode].placeholder;
+}
+
+function sevLabel(sev){ return sev === 'danger' ? '🔴 위험' : '🟡 주의'; }
+
+function renderDetail(res){
+  state.copyItems = [];
+  var html = '';
+  var label = res.mode === 'lease' ? '조항별 상세 해설' : '항목별 상세 해설';
+  var danger = res.findings.filter(function(f){ return f.sev === 'danger'; });
+  var warn = res.findings.filter(function(f){ return f.sev === 'warn'; });
+
+  html += '<div><div class="sec-title"><span>' + esc(label) + '</span><span class="chip gray">' + res.findings.length + '건</span></div>';
+  if(!res.findings.length){
+    html += '<div class="pass-item"><span>🟢</span><span>발견된 위험·주의 항목이 없어요. 아래 통과 항목과 체크리스트를 확인하세요.</span></div>';
+  }
+  res.findings.forEach(function(f){
+    html += '<article class="finding sev-' + f.sev + '">';
+    html += '<div class="finding-head"><span class="sev-tag ' + f.sev + '">' + (f.sev === 'danger' ? '위험' : '주의') + '</span><h4>' + esc(f.title) + '</h4></div>';
+    if(f.quote) html += '<blockquote class="quote">“' + esc(f.quote) + '”</blockquote>';
+    else html += '<span class="missing">문서에 해당 문구 없음 · 누락</span>';
+    html += '<div class="frow"><b>왜 문제인가요?</b><p>' + esc(f.why) + '</p></div>';
+    if(f.basis) html += '<div class="frow"><b>법·기준</b><p>' + esc(f.basis) + '</p></div>';
+    if(f.action) html += '<div class="frow"><b>이렇게 대응하세요</b><p>' + esc(f.action) + '</p></div>';
+    html += '</article>';
+  });
+  html += '</div>';
+
+  if(res.mode === 'lease'){
+    html += '<div><div class="sec-title"><span>복사해서 쓰는 방어 특약 문구</span>';
+    html += '<button class="btn outline small copy-btn" data-copy="all-clauses" type="button">전체 복사</button></div>';
+    var allText = res.clauses.map(function(c, i){ return (i + 1) + '. ' + c; }).join('\n');
+    state.copyItems.push(allText);
+    html += '<div class="copy-card"><p>' + res.clauses.map(function(c, i){ return (i + 1) + '. ' + esc(c); }).join('<br><br>') + '</p>';
+    html += '<div class="cc-foot"><button class="btn outline small copy-btn" data-copy="0" type="button">📋 복사</button></div></div>';
+    html += '</div>';
+  } else {
+    html += '<div><div class="sec-title"><span>업체에 바로 보낼 확인 질문 3개</span>';
+    html += '<button class="btn outline small copy-btn" data-copy="all-questions" type="button">3개 전체 복사</button></div>';
+    var qText = res.questions.map(function(q, i){ return (i + 1) + '. ' + q; }).join('\n');
+    state.copyItems.push(qText);
+    res.questions.forEach(function(q, i){
+      html += '<div class="q-item"><span class="q-num">' + (i + 1) + '</span><p>' + esc(q) + '</p></div>';
+    });
+    html += '<div class="cc-foot" style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn outline small copy-btn" data-copy="0" type="button">📋 3개 전체 복사</button></div>';
+    html += '</div>';
+  }
+
+  html += '<div><div class="sec-title"><span>통과·확인된 항목</span><span class="chip green">' + res.goodsFound.length + '건</span></div>';
+  if(res.goodsFound.length){
+    html += '<div class="pass-list">';
+    res.goodsFound.forEach(function(g){ html += '<div class="pass-item"><span>🟢</span><span>' + esc(g.title) + '</span></div>'; });
+    html += '</div>';
+  } else {
+    html += '<div class="pass-item"><span>⚪</span><span>문서에서 뚜렷하게 확인된 보호 조항이 없어요. 위 방어 문구를 꼭 추가하세요.</span></div>';
+  }
+  html += '</div>';
+
+  html += '<p class="disclaimer">이 리포트는 입력한 문장을 일반적인 계약·견적 패턴 규칙으로 점검한 참고 자료이며 법률 자문이 아닙니다. 실제 서명·결제 전에는 반드시 전문가(변호사·공인중개사·공인회계사 등)의 확인을 권장합니다.</p>';
+
+  elDetailInner.innerHTML = html;
+}
+
+function renderResult(res){
+  elResult.hidden = false;
+  elSummaryCard.setAttribute('data-level', res.level);
+  elTraffic.setAttribute('data-on', res.level);
+  elSummaryTitle.textContent = res.title;
+  elThreeLines.innerHTML = res.lines.map(function(l){
+    return '<li><span class="e">' + l.e + '</span><span>' + esc(l.text) + '</span></li>';
+  }).join('');
+  var chips = '';
+  chips += '<span class="chip red">🔴 위험 ' + res.dangerCount + '건</span>';
+  chips += '<span class="chip amber">🟡 주의 ' + res.warnCount + '건</span>';
+  chips += '<span class="chip green">🟢 통과 ' + res.passCount + '건</span>';
+  elChips.innerHTML = chips;
+  renderDetail(res);
+
+  // 잠금 초기화
+  state.unlocked = false;
+  elDetailLocked.classList.add('locked');
+  elLockBadge.textContent = '🔒 잠금';
+  elLockBadge.classList.remove('open');
+}
+
+function runAnalysis(scroll){
+  var text = elText.value || '';
+  if(text.replace(/\s/g, '').length < 6){
+    toast('판독할 문장을 입력하거나 샘플·사진을 불러와 주세요.');
+    elText.focus();
+    return;
+  }
+  state.result = analyze(state.mode, text);
+  renderResult(state.result);
+  if(scroll !== false){
+    setTimeout(function(){
+      elResult.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 60);
+  }
+}
+
+function unlockDetail(){
+  state.unlocked = true;
+  elDetailLocked.classList.remove('locked');
+  elLockBadge.textContent = '🔓 테스트 기간 무료 열람 중';
+  elLockBadge.classList.add('open');
+}
+
+function openModal(){
+  if(PAY_URL){ window.open(PAY_URL, '_blank', 'noopener'); return; }
+  elPayModal.hidden = false;
+}
+function closeModal(){ elPayModal.hidden = true; }
+
+/* ---------- 이벤트 ---------- */
+elModeBtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    var next = b.getAttribute('data-mode');
+    if(next === state.mode) return;
+    var cur = elText.value;
+    var prevMode = state.mode;
+    setMode(next);
+    if(cur === (prevMode === 'lease' ? LEASE_SAMPLE : QUOTE_SAMPLE)){
+      elText.value = next === 'lease' ? LEASE_SAMPLE : QUOTE_SAMPLE;
+    }
+    elResult.hidden = true;
+    state.result = null;
+  });
+});
+
+$('scanBtn').addEventListener('click', function(){ runAnalysis(true); });
+$('clearBtn').addEventListener('click', function(){
+  elText.value = '';
+  elResult.hidden = true;
+  state.result = null;
+  elOcrBox.hidden = true;
+  elOcrBarWrap.classList.remove('err');
+  elText.focus();
+});
+$('againBtn').addEventListener('click', function(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(function(){ elText.focus(); }, 350);
+});
+
+Array.prototype.forEach.call(document.querySelectorAll('.sample-btn'), function(btn){
+  btn.addEventListener('click', function(){
+    var which = btn.getAttribute('data-sample');
+    setMode(which);
+    elText.value = which === 'lease' ? LEASE_SAMPLE : QUOTE_SAMPLE;
+    elOcrBox.hidden = true;
+    runAnalysis(true);
+  });
+});
+
+$('unlockBtn').addEventListener('click', openModal);
+$('modalFreeBtn').addEventListener('click', function(){
+  unlockDetail();
+  closeModal();
+  toast('테스트 기간 무료로 전체 리포트를 열었어요.');
+});
+$('modalCloseBtn').addEventListener('click', closeModal);
+elPayModal.addEventListener('click', function(e){ if(e.target === elPayModal) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !elPayModal.hidden) closeModal(); });
+
+// 복사 버튼 (이벤트 위임)
+elDetailInner.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('.copy-btn') : null;
+  if(!btn) return;
+  var key = btn.getAttribute('data-copy');
+  var text = '';
+  if(key === 'all-clauses' || key === 'all-questions') text = state.copyItems[0] || '';
+  else text = state.copyItems[parseInt(key, 10)] || state.copyItems[0] || '';
+  if(!text) return;
+  copyText(text).then(function(ok){
+    toast(ok ? '복사됐어요. 붙여넣기 해보세요.' : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+  });
+});
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+
+/* =========================================================
+   사진 → 한국어 OCR (Tesseract.js CDN, 브라우저 내 처리)
+   ========================================================= */
+var TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var tesseractLoading = null;
+var ocrWorkerPromise = null;
+
+function loadTesseract(){
+  if(window.Tesseract) return Promise.resolve();
+  if(!tesseractLoading){
+    tesseractLoading = new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = TESSERACT_URL; s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ tesseractLoading = null; reject(new Error('OCR 엔진 스크립트를 불러오지 못했어요')); };
+      document.head.appendChild(s);
+    });
+  }
+  return tesseractLoading;
+}
+
+function setOcrProgress(pct, status, title, isErr){
+  elOcrBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  if(status) elOcrStatus.textContent = status;
+  if(title) elOcrTitle.textContent = title;
+  elOcrBarWrap.classList.toggle('err', !!isErr);
+}
+
+function onOcrLog(m){
+  if(!state.ocrActive || !m) return;
+  if(m.status === 'recognizing text'){
+    var p = typeof m.progress === 'number' ? m.progress : 0;
+    setOcrProgress(40 + Math.round(p * 55), '글자를 읽는 중… ' + Math.round(p * 100) + '%');
+  } else if(typeof m.progress === 'number' && m.progress > 0){
+    setOcrProgress(10 + Math.round(m.progress * 26), '한국어 OCR 엔진 준비 중… ' + Math.round(m.progress * 100) + '%');
+  }
+}
+
+function getOcrWorker(){
+  return loadTesseract().then(function(){
+    if(!ocrWorkerPromise){
+      ocrWorkerPromise = window.Tesseract.createWorker('kor+eng', 1, { logger: onOcrLog }).catch(function(err){
+        ocrWorkerPromise = null; throw err;
+      });
+    }
+    return ocrWorkerPromise;
+  });
+}
+
+function prepareImage(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var MAX = 2000;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var scale = Math.min(1, MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        resolve(c);
+      } catch(err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('이미지를 열 수 없어요')); };
+    img.src = url;
+  });
+}
+
+function handleFile(file){
+  if(!file) return;
+  if(file.type && file.type.indexOf('image/') !== 0){
+    toast('이미지 파일만 불러올 수 있어요.');
+    return;
+  }
+  if(state.previewUrl){ try { URL.revokeObjectURL(state.previewUrl); } catch(e){} }
+  state.previewUrl = URL.createObjectURL(file);
+  elOcrPreview.src = state.previewUrl;
+  elOcrBox.hidden = false;
+  elUploadBox.classList.add('busy');
+  state.ocrActive = true;
+  setOcrProgress(6, '사진을 준비하고 있어요…', '사진에서 글자를 읽고 있어요', false);
+
+  var preparedCanvas = null;
+  prepareImage(file).then(function(canvas){
+    preparedCanvas = canvas;
+    setOcrProgress(12, '한국어 OCR 엔진 불러오는 중… 첫 실행은 10~20초 걸려요', 'OCR 엔진 준비 중', false);
+    return getOcrWorker();
+  }).then(function(worker){
+    setOcrProgress(40, '글자를 읽는 중… 잠시만 기다려 주세요', '사진에서 글자를 읽고 있어요', false);
+    return worker.recognize(preparedCanvas);
+  }).then(function(out){
+    state.ocrActive = false;
+    elUploadBox.classList.remove('busy');
+    var text = ((out && out.data && out.data.text) || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if(text.length < 8){
+      setOcrProgress(100, '글자를 거의 읽지 못했어요. 밝은 곳에서 문서가 화면에 꽉 차게 다시 찍거나, 아래에 직접 입력해 주세요.', '인식 결과가 너무 짧아요', true);
+      if(text){ elText.value = text; toast('인식된 글자가 거의 없어요. 직접 수정해 주세요.'); }
+      return;
+    }
+    elText.value = text;
+    setOcrProgress(100, '글자를 읽었어요 (' + text.length + '자). 아래에서 틀린 글자를 고친 뒤 다시 판독하세요.', 'OCR 완료', false);
+    runAnalysis(true);
+    toast('사진에서 ' + text.length + '자를 읽었어요. 틀린 글자가 있으면 고쳐 주세요.');
+  }).catch(function(err){
+    state.ocrActive = false;
+    elUploadBox.classList.remove('busy');
+    setOcrProgress(100, 'OCR을 불러오지 못했어요(' + (err && err.message ? err.message : '네트워크 오류') + '). 인터넷 연결을 확인해 다시 시도하거나, 아래에 글자를 직접 붙여넣어 주세요.', '사진 인식 실패', true);
+  });
+}
+
+elFileInput.addEventListener('change', function(){
+  var f = elFileInput.files && elFileInput.files[0];
+  handleFile(f);
+  elFileInput.value = '';
+});
+
+/* ---------- 초기화 ---------- */
+setMode('lease');
+
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){ /* 오프라인 캐시 실패는 앱 동작에 영향 없음 */ });
+  });
+}
+</script>
+</body>
+</html>
