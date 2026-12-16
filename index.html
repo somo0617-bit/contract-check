@@ -280,7 +280,7 @@ footer.page-foot b{color:#64748B}
             <b>조항별 해설·복사용 방어 문구가 잠겨 있어요</b>
             <p>정밀 리포트에서 <strong>위험 조항별 이유·법적 근거·대응법</strong>과 <strong>바로 쓰는 특약·업체 질문</strong>을 전부 확인하세요.</p>
             <button class="btn pay" id="unlockBtn" type="button">3,900원 정밀 리포트 전체 보기</button>
-            <small>정식 결제 연동 준비 중 · 테스트 기간 무료 열람 가능</small>
+            <small>신청서 작성 후 입력하신 이메일로 입금·전달 안내를 보냅니다</small>
           </div>
         </div>
       </div>
@@ -298,20 +298,6 @@ footer.page-foot b{color:#64748B}
   </footer>
 </main>
 
-<div class="modal-backdrop" id="payModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
-    <div class="m-icon">📄</div>
-    <h3 id="payTitle">정밀 리포트 전체 보기</h3>
-    <div class="m-price"><b>3,900원</b><span>1회 리포트</span></div>
-    <p>조항별 상세 해설, 법적 근거, 대응법과 복사용 방어 특약·업체 확인 질문을 모두 열어 드려요.</p>
-    <div class="m-note">지금은 정식 결제 연동을 준비 중이에요. <b>테스트 기간에는 무료 체험</b>으로 전체 리포트를 바로 열어 볼 수 있어요. 가짜 결제나 계좌 입금은 없습니다.</div>
-    <div class="m-btns">
-      <button class="btn primary" id="modalFreeBtn" type="button">테스트 기간 무료 체험 열기</button>
-      <button class="btn ghost" id="modalCloseBtn" type="button" style="width:100%">닫기</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -322,7 +308,7 @@ window.__appErrors = [];
 window.addEventListener('error', function(e){ window.__appErrors.push(String(e.message || e.error || 'error')); });
 window.addEventListener('unhandledrejection', function(e){ window.__appErrors.push('unhandledrejection: ' + String(e.reason && e.reason.message || e.reason)); });
 
-var PAY_URL = ''; // 결제 페이지가 생기면 이곳에 URL을 넣으면 됨 (빈 값이면 테스트 무료 체험 모달)
+var PAY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScHkMgae0bLwQms7L6JrKGx7cnRl9qP_CHWhlTdNp7Ej_kGZw/viewform?usp=pp_url&entry.878974770=3%EC%A4%84%ED%8C%90%EB%8F%85%20%EA%B3%84%EC%95%BD%C2%B7%EA%B2%AC%EC%A0%81%20%EC%A0%95%EB%B0%80%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%283%2C900%EC%9B%90%29'; // Google Forms 신청서(3줄판독 계약·견적 정밀 리포트 프리필)
 
 var LEASE_SAMPLE = [
 '전월세 임대차 계약서 (단기임대)',
@@ -1018,7 +1004,6 @@ var elOcrTitle = $('ocrTitle');
 var elOcrStatus = $('ocrStatus');
 var elOcrBarWrap = $('ocrBarWrap');
 var elOcrBar = $('ocrBar');
-var elPayModal = $('payModal');
 var elToast = $('toast');
 var toastTimer = null;
 
@@ -1149,18 +1134,9 @@ function runAnalysis(scroll){
   }
 }
 
-function unlockDetail(){
-  state.unlocked = true;
-  elDetailLocked.classList.remove('locked');
-  elLockBadge.textContent = '🔓 테스트 기간 무료 열람 중';
-  elLockBadge.classList.add('open');
+function openApplyForm(){
+  if(PAY_URL) window.open(PAY_URL, '_blank', 'noopener');
 }
-
-function openModal(){
-  if(PAY_URL){ window.open(PAY_URL, '_blank', 'noopener'); return; }
-  elPayModal.hidden = false;
-}
-function closeModal(){ elPayModal.hidden = true; }
 
 /* ---------- 이벤트 ---------- */
 elModeBtns.forEach(function(b){
@@ -1202,15 +1178,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.sample-btn'), function(
   });
 });
 
-$('unlockBtn').addEventListener('click', openModal);
-$('modalFreeBtn').addEventListener('click', function(){
-  unlockDetail();
-  closeModal();
-  toast('테스트 기간 무료로 전체 리포트를 열었어요.');
-});
-$('modalCloseBtn').addEventListener('click', closeModal);
-elPayModal.addEventListener('click', function(e){ if(e.target === elPayModal) closeModal(); });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !elPayModal.hidden) closeModal(); });
+$('unlockBtn').addEventListener('click', openApplyForm);
 
 // 복사 버튼 (이벤트 위임)
 elDetailInner.addEventListener('click', function(e){
