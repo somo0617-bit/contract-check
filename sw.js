@@ -1,5 +1,5 @@
 /* 3줄판독 서비스 워커 — 같은 출처(앱 껍데기)만 캐시, 외부 CDN·OCR 요청은 그대로 통과 */
-const VERSION = 'contract-check-v1';
+const VERSION = 'contract-check-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './og.png'];
 
 self.addEventListener('install', (e) => {
